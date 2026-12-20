@@ -4,12 +4,16 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>beniwakare.com - 準備中</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%2312101c'/><rect x='3' y='7' width='10' height='5' fill='%239a2034'/><rect x='4' y='5' width='5' height='4' fill='%23f6d4c0'/></svg>">
   <style>
     :root {
       color-scheme: light dark;
       --bg: #f6f4f1;
       --fg: #1c1917;
       --muted: #78716c;
+      --night: #161320;
+      --night-edge: #2a2438;
+      --focus: #9a3412;
     }
 
     @media (prefers-color-scheme: dark) {
@@ -17,6 +21,9 @@
         --bg: #121110;
         --fg: #f5f5f4;
         --muted: #a8a29e;
+        --night: #100e18;
+        --night-edge: #241f30;
+        --focus: #fdba74;
       }
     }
 
@@ -48,6 +55,31 @@
       gap: 0.75rem;
     }
 
+    .sleeper {
+      display: block;
+      width: min(92vw, 36rem);
+      height: auto;
+      margin: 0 0 0.35rem;
+      padding: 0;
+      border: 0;
+      border-radius: 1.25rem;
+      background: var(--night);
+      box-shadow: 0 0 0 1px var(--night-edge);
+      cursor: pointer;
+      touch-action: manipulation;
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+
+    .sleeper:focus {
+      outline: none;
+    }
+
+    .sleeper:focus-visible {
+      outline: 2px solid var(--focus);
+      outline-offset: 4px;
+    }
+
     h1 {
       margin: 0;
       font-size: clamp(2rem, 6vw, 3rem);
@@ -66,8 +98,552 @@
 </head>
 <body>
   <main>
+    <canvas
+      class="sleeper"
+      id="sleeper"
+      width="576"
+      height="408"
+      role="button"
+      tabindex="0"
+      aria-label="眠っているキャラクター。タップするか Enter か Space で寝返りを打ちます"
+    ></canvas>
     <h1>準備中</h1>
     <p>beniwakare.com</p>
   </main>
+  <script>
+    (() => {
+      const canvas = document.getElementById("sleeper");
+      const ctx = canvas.getContext("2d", { alpha: false });
+      const W = 96;
+      const H = 68;
+      const SCALE = 6;
+      const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      const PAL = {
+        k: "#160e14",
+        H: "#3a221a",
+        h: "#603624",
+        l: "#8c5434",
+        L: "#ba784c",
+        S: "#f6d4c0",
+        s: "#deb09a",
+        B: "#ec9498",
+        b: "#d67880",
+        e: "#2e1c20",
+        N: "#1e2a4c",
+        n: "#121a32",
+        M: "#2e3e68",
+        W: "#eeeae2",
+        w: "#c4c0b8",
+        P: "#f8f2fa",
+        p: "#d8d0e4",
+        q: "#b2acca",
+        R: "#9a2034",
+        r: "#741428",
+        d: "#500c1c",
+        A: "#c63c50",
+        o: "#1c1622",
+        z: "#d6daea",
+        Z: "#eef0f8",
+        sky: "#12101c",
+        star: "#3a3450",
+      };
+
+      const HEAD_SLEEP = [
+        "..............hhhhhh..............",
+        "...........hhhHHHHHHhhh...........",
+        ".........hhHHhhllllhhHHhh.........",
+        ".......hhHHhllLLLLllhhHHhh........",
+        "......hHHhllLLllllllhhhHHhh.......",
+        ".....hHHhllLLllllllllhhhHHh.......",
+        "....hHHhlllLLlllllllllhhhHHh......",
+        "....hHHhlllLLlllllllllhhhHHh......",
+        "...hHHhhlllLLllllllllllhhhHHh.....",
+        "...hHHhhllllhhhhhhlllllhhhHHh.....",
+        "..hHHhhhllhhSShSShShllllhhHHh.....",
+        "..hHHhhhSShSSShSSShSShllhhHHh.....",
+        "..hHHhSSShSSSSSShSSSSShhhhHHh.....",
+        ".hHHhSSSSSSSSSSSSSSSSSShhhHHh.....",
+        ".hHHhSSSeeeSSSSeeeSSSSShhhHHh.....",
+        ".hHHhSSSSSSSSSSSSSSSSSShhhHHHh....",
+        ".hHHhSSSSSSSSSSSSSSBBSShhhHHhh....",
+        ".hHHhSSSBBSSSSSSSBBSSSShhhHHh.....",
+        "..hHhSSSSSSSSSSSSSSSSSshhHHh......",
+        "..hHhSSSSSSeSSSeSSSSSSshHHh.......",
+        "...hHSSSSSSSeeSSSSSSSshHHh........",
+        "...hHhSSSSSSSSSSSSSSshHHh.........",
+        "....hHhhSSSSSSSSSSshhHHh..........",
+        ".....hHHhhsssssshhHHh.............",
+        "......hhHHHHHHHHHHhh..............",
+        "........hhhhhhhhhh................",
+      ];
+
+      const HEAD_GRIMACE = [
+        "..............hhhhhh..............",
+        "...........hhhHHHHHHhhh...........",
+        ".........hhHHhhllllhhHHhh.........",
+        ".......hhHHhllLLLLllhhHHhh........",
+        "......hHHhllLLllllllhhhHHhh.......",
+        ".....hHHhllLLllllllllhhhHHh.......",
+        "....hHHhlllLLlllllllllhhhHHh......",
+        "....hHHhlllLLlllllllllhhhHHh......",
+        "...hHHhhlllLLllllllllllhhhHHh.....",
+        "...hHHhhllllhhhhhhlllllhhhHHh.....",
+        "..hHHhhhllhhSShSShShllllhhHHh.....",
+        "..hHHhhhSShSSShSSShSShllhhHHh.....",
+        "..hHHhSSShSSSSSShSSSSShhhhHHh.....",
+        ".hHHhSSSSSSSSSSSSSSSSSShhhHHh.....",
+        ".hHHhSSeSSeSSSeSSeSSSSShhhHHh.....",
+        ".hHHhSSSeeSSSSeeSSSSSSShhhHHHh....",
+        ".hHHhSSeSSeSSSeSSeSBBSShhhHHhh....",
+        ".hHHhSShBBSSSSSSSBBSShhhhHHh......",
+        "..hHhSSSSSSSSSSSSSSSSSshhHHh......",
+        "..hHhSSSSSSeeeSSSSSSSSshHHh.......",
+        "...hHSSSSSeSSSeSSSSSSshHHh........",
+        "...hHhSSSSSSSSSSSSSSshHHh.........",
+        "....hHhhSSSSSSSSSSshhHHh..........",
+        ".....hHHhhsssssshhHHh.............",
+        "......hhHHHHHHHHHHhh..............",
+        "........hhhhhhhhhh................",
+      ];
+
+      const HEAD_BACK = [
+        "..............hhhhhh..............",
+        "...........hhhHHHHHHhhh...........",
+        ".........hhHHhhllllhhHHhh.........",
+        ".......hhHHhllLLLLllhhHHhh........",
+        "......hHHhllLLllllllhhhHHhh.......",
+        ".....hHHhllLLllllllllhhhHHh.......",
+        "....hHHhlllLLlllllllllhhhHHh......",
+        "....hHHhlllLLlllllllllhhhHHh......",
+        "...hHHhhlllLLllllllllllhhhHHh.....",
+        "...hHHhhllllLLlllllllllhhhHHh.....",
+        "..hHHhhhlllLLllllllllllhhhHHh.....",
+        "..hHHhhhllllLLlllllllllhhhHHh.....",
+        "..hHHhllllllLLlllllllllhhhHHh.....",
+        ".hHHhllllllllLLllllllllhhhHHh.....",
+        ".hHHhllllllllllLLllllllhhhHHHh....",
+        ".hHHhlllllllllllLLllllhhhhHHHh....",
+        ".hHHhllllllllllllLLllhhhhHHhh.....",
+        ".hHHhllllllllllllllhhhhhhHHh......",
+        "..hHhllllllllllllhhhhhhhHHh.......",
+        "..hHhllllllllllhhhhhhhhHHh........",
+        "...hHhhllllllhhhhhhhhhHHh.........",
+        "...hHHhhllhhhhhhhhhhhHHh..........",
+        "....hHHhhhhhhhhhhhhHHHh...........",
+        ".....hHHhhhhhhhhhhHHh.............",
+        "......hhHHHHHHHHHHhh..............",
+        "........hhhhhhhhhh................",
+      ];
+
+      const Z_BIG = ["###", "..#", ".#.", "###"];
+      const Z_SMALL = ["###", ".#.", "###"];
+
+      const px = Array.from({ length: H }, () => Array(W).fill(null));
+
+      function clearPx() {
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) px[y][x] = null;
+        }
+      }
+
+      function put(x, y, ch) {
+        x |= 0;
+        y |= 0;
+        if (x >= 0 && x < W && y >= 0 && y < H && ch && ch !== ".") px[y][x] = ch;
+      }
+
+      function fillEllipse(cx, cy, rx, ry, ch) {
+        const y0 = Math.floor(cy - ry - 1);
+        const y1 = Math.ceil(cy + ry + 1);
+        const x0 = Math.floor(cx - rx - 1);
+        const x1 = Math.ceil(cx + rx + 1);
+        for (let y = y0; y <= y1; y++) {
+          for (let x = x0; x <= x1; x++) {
+            const dx = (x + 0.5 - cx) / Math.max(rx, 0.1);
+            const dy = (y + 0.5 - cy) / Math.max(ry, 0.1);
+            if (dx * dx + dy * dy <= 1) put(x, y, ch);
+          }
+        }
+      }
+
+      function stamp(ox, oy, rows) {
+        for (let y = 0; y < rows.length; y++) {
+          const row = rows[y];
+          for (let x = 0; x < row.length; x++) {
+            if (row[x] !== ".") put(ox + x, oy + y, row[x]);
+          }
+        }
+      }
+
+      function flipRows(rows) {
+        return rows.map((row) => row.split("").reverse().join(""));
+      }
+
+      function outline() {
+        const marks = [];
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            const here = px[y][x];
+            if (here && here !== "sky" && here !== "star") continue;
+            const neighbors = [
+              [x - 1, y],
+              [x + 1, y],
+              [x, y - 1],
+              [x, y + 1],
+            ];
+            for (const [nx, ny] of neighbors) {
+              if (nx < 0 || ny < 0 || nx >= W || ny >= H) continue;
+              const v = px[ny][nx];
+              if (v && v !== "k" && v !== "sky" && v !== "star") {
+                marks.push([x, y]);
+                break;
+              }
+            }
+          }
+        }
+        for (const [x, y] of marks) put(x, y, "k");
+      }
+
+      function drawSky() {
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) px[y][x] = "sky";
+        }
+        const stars = [
+          [8, 5], [18, 3], [27, 7], [41, 4], [55, 6], [70, 3], [84, 7],
+          [12, 12], [88, 13], [6, 20], [90, 22], [14, 9], [76, 11],
+        ];
+        for (const [x, y] of stars) put(x, y, "star");
+      }
+
+      function drawPillow(side) {
+        if (side === "left") {
+          fillEllipse(28, 40, 20, 11, "P");
+          fillEllipse(26, 43, 16, 8, "p");
+          fillEllipse(24, 45, 11, 5, "q");
+          fillEllipse(30, 37, 16, 7, "P");
+          fillEllipse(34, 36, 9, 4, "P");
+          fillEllipse(16, 38, 5, 4, "P");
+          fillEllipse(40, 36, 5, 3.5, "P");
+        } else {
+          fillEllipse(68, 40, 20, 11, "P");
+          fillEllipse(70, 43, 16, 8, "p");
+          fillEllipse(72, 45, 11, 5, "q");
+          fillEllipse(66, 37, 16, 7, "P");
+          fillEllipse(62, 36, 9, 4, "P");
+          fillEllipse(80, 38, 5, 4, "P");
+          fillEllipse(56, 36, 5, 3.5, "P");
+        }
+      }
+
+      function drawPajama(side, breath, grimace, phase, shiftX) {
+        const y = 38 - breath + (grimace ? 1 : 0);
+        if (phase === "turn") {
+          fillEllipse(48 + shiftX, y + 2, 13, 8, "n");
+          fillEllipse(48 + shiftX, y, 12, 7, "N");
+          fillEllipse((side === "left" ? 40 : 56) + shiftX, y + 1, 5, 4, "N");
+          return;
+        }
+        if (side === "left") {
+          fillEllipse(46 + shiftX, y + 4, 15, 9, "n");
+          fillEllipse(45 + shiftX, y + 2, 14, 8, "N");
+          fillEllipse(44 + shiftX, y, 12, 7, "M");
+          fillEllipse(45 + shiftX, y + 1, 13, 7, "N");
+          [[-6, -3], [-5, -3], [-4, -2], [-3, -2], [-2, -1], [-1, -1], [0, 0],
+           [-5, -2], [-4, -1], [-3, -1], [-2, 0], [-1, 0]].forEach(([dx, dy]) => {
+            put(45 + shiftX + dx, y + dy, "W");
+          });
+          put(46 + shiftX, y, "W");
+          put(47 + shiftX, y, "w");
+          fillEllipse(34 + shiftX, y + 3, 6, 4, "N");
+          fillEllipse(33 + shiftX, y + 4, 5, 3, "n");
+          for (let x = 30; x <= 35; x++) {
+            put(x + shiftX, y + 5, "W");
+            put(x + shiftX, y + 6, "w");
+          }
+          fillEllipse(30 + shiftX, y + 1, 3.4, 2.8, "S");
+          put(29 + shiftX, y + 1, "s");
+          put(31 + shiftX, y, "S");
+          put(32 + shiftX, y + 1, "S");
+        } else {
+          fillEllipse(50 + shiftX, y + 4, 15, 9, "n");
+          fillEllipse(51 + shiftX, y + 2, 14, 8, "N");
+          fillEllipse(52 + shiftX, y, 12, 7, "M");
+          fillEllipse(51 + shiftX, y + 1, 13, 7, "N");
+          [[6, -3], [5, -3], [4, -2], [3, -2], [2, -1], [1, -1], [0, 0],
+           [5, -2], [4, -1], [3, -1], [2, 0], [1, 0]].forEach(([dx, dy]) => {
+            put(51 + shiftX + dx, y + dy, "W");
+          });
+          put(50 + shiftX, y, "W");
+          put(49 + shiftX, y, "w");
+          fillEllipse(62 + shiftX, y + 3, 6, 4, "N");
+          fillEllipse(63 + shiftX, y + 4, 5, 3, "n");
+          for (let x = 60; x <= 65; x++) {
+            put(x + shiftX, y + 5, "W");
+            put(x + shiftX, y + 6, "w");
+          }
+          fillEllipse(66 + shiftX, y + 1, 3.4, 2.8, "S");
+          put(67 + shiftX, y + 1, "s");
+          put(65 + shiftX, y, "S");
+          put(64 + shiftX, y + 1, "S");
+        }
+      }
+
+      function drawBlanket(side, breath, rumple, shiftX) {
+        const yoff = -breath;
+        const cx = (side === "left" ? 60 : 36) + shiftX;
+        fillEllipse(cx, 53 + yoff, 28, 13, "R");
+        fillEllipse(cx + (side === "left" ? 2 : -2), 56 + yoff, 26, 10, "r");
+        fillEllipse(cx + (side === "left" ? 3 : -3), 59 + yoff, 22, 8, "d");
+        fillEllipse(cx - (side === "left" ? 4 : -4), 47 + yoff, 20, 5, "A");
+        fillEllipse(cx - (side === "left" ? 2 : -2), 49 + yoff, 22, 6, "R");
+        fillEllipse(48 + shiftX, 48 + yoff - rumple, 9, 4, "R");
+        put(47 + shiftX, 46 + yoff - rumple, "A");
+        put(48 + shiftX, 46 + yoff - rumple, "A");
+        const x0 = (side === "left" ? 38 : 10) + shiftX;
+        const x1 = (side === "left" ? 86 : 58) + shiftX;
+        for (let x = x0; x < x1; x++) {
+          const yy = 54 + yoff + Math.round(1.4 * Math.sin(x * 0.33 + rumple));
+          put(x, yy, "r");
+          put(x, yy + 1, "r");
+        }
+        for (let x = x0 + 4; x < x1 - 2; x++) {
+          const yy = 58 + yoff + Math.round(1.1 * Math.sin(x * 0.27 + 1.2));
+          put(x, yy, "d");
+        }
+      }
+
+      function addHairTufts(ox, oy, side) {
+        const tufts = side === "left"
+          ? [
+              [ox + 6, oy + 2], [ox + 5, oy + 4], [ox + 4, oy + 7],
+              [ox + 10, oy - 1], [ox + 11, oy - 2], [ox + 12, oy - 1],
+              [ox + 18, oy - 2], [ox + 19, oy - 3], [ox + 20, oy - 2],
+              [ox + 26, oy - 1], [ox + 27, oy], [ox + 28, oy + 2],
+              [ox + 31, oy + 4], [ox + 32, oy + 6], [ox + 31, oy + 9],
+              [ox + 8, oy + 1], [ox + 15, oy - 2], [ox + 23, oy - 2],
+            ]
+          : [
+              [ox + 27, oy + 2], [ox + 28, oy + 4], [ox + 29, oy + 7],
+              [ox + 23, oy - 1], [ox + 22, oy - 2], [ox + 21, oy - 1],
+              [ox + 15, oy - 2], [ox + 14, oy - 3], [ox + 13, oy - 2],
+              [ox + 7, oy - 1], [ox + 6, oy], [ox + 5, oy + 2],
+              [ox + 2, oy + 4], [ox + 1, oy + 6], [ox + 2, oy + 9],
+              [ox + 25, oy + 1], [ox + 18, oy - 2], [ox + 10, oy - 2],
+            ];
+        for (const [x, y] of tufts) {
+          put(x, y, "h");
+          put(x, y + 1, "H");
+        }
+      }
+
+      function drawHead(side, breath, grimace, phase, shiftX, twitch) {
+        const yoff = -breath + (grimace ? 1 : 0) + twitch;
+        if (phase === "turn") {
+          const ox = (side === "left" ? 30 : 32) + shiftX;
+          const oy = 15 + yoff;
+          stamp(ox, oy, side === "left" ? HEAD_BACK : flipRows(HEAD_BACK));
+          addHairTufts(ox, oy, side);
+          return;
+        }
+        const rows = grimace ? HEAD_GRIMACE : HEAD_SLEEP;
+        if (side === "left") {
+          const ox = 16 + shiftX;
+          const oy = 14 + yoff;
+          stamp(ox, oy, rows);
+          addHairTufts(ox, oy, "left");
+          [[10, 10, "h"], [11, 10, "h"], [12, 11, "h"], [18, 10, "h"], [19, 11, "l"], [22, 12, "h"]]
+            .forEach(([dx, dy, ch]) => put(ox + dx, oy + dy, ch));
+        } else {
+          const ox = 46 + shiftX;
+          const oy = 14 + yoff;
+          stamp(ox, oy, flipRows(rows));
+          addHairTufts(ox, oy, "right");
+          [[23, 10, "h"], [22, 10, "h"], [21, 11, "h"], [15, 10, "h"], [14, 11, "l"], [11, 12, "h"]]
+            .forEach(([dx, dy, ch]) => put(ox + dx, oy + dy, ch));
+        }
+      }
+
+      function drawZeds(zeds) {
+        for (const z of zeds) {
+          const glyph = z.big ? Z_BIG : Z_SMALL;
+          const ch = z.big ? "Z" : "z";
+          for (let y = 0; y < glyph.length; y++) {
+            for (let x = 0; x < glyph[y].length; x++) {
+              if (glyph[y][x] === "#") put(z.x + x, z.y + y, ch);
+            }
+          }
+        }
+      }
+
+      function blit() {
+        ctx.imageSmoothingEnabled = false;
+        for (let y = 0; y < H; y++) {
+          for (let x = 0; x < W; x++) {
+            ctx.fillStyle = PAL[px[y][x]] || PAL.sky;
+            ctx.fillRect(x * SCALE, y * SCALE, SCALE, SCALE);
+          }
+        }
+      }
+
+      const state = {
+        side: "left",
+        mode: "idle",
+        modeStart: 0,
+        pending: false,
+        zeds: [],
+        nextZ: 900,
+        nextTwitch: 4200,
+        twitchUntil: 0,
+      };
+
+      function startRoll(now) {
+        if (state.mode !== "idle") {
+          state.pending = true;
+          return;
+        }
+        state.mode = "react";
+        state.modeStart = now;
+        state.pending = false;
+        state.zeds = [];
+      }
+
+      function reactDuration() {
+        return reduceMotion ? 280 : 520;
+      }
+
+      function rollDuration() {
+        return reduceMotion ? 180 : 780;
+      }
+
+      function settleDuration() {
+        return reduceMotion ? 220 : 520;
+      }
+
+      function update(now) {
+        if (state.mode === "react" && now - state.modeStart >= reactDuration()) {
+          state.mode = "roll";
+          state.modeStart = now;
+        } else if (state.mode === "roll" && now - state.modeStart >= rollDuration()) {
+          state.side = state.side === "left" ? "right" : "left";
+          state.mode = "settle";
+          state.modeStart = now;
+        } else if (state.mode === "settle" && now - state.modeStart >= settleDuration()) {
+          state.mode = "idle";
+          state.modeStart = now;
+          if (state.pending) startRoll(now);
+        }
+
+        if (state.mode === "idle") {
+          if (now >= state.nextZ) {
+            const fromLeft = state.side === "left";
+            state.zeds.push({
+              x: fromLeft ? 58 + Math.floor(Math.random() * 8) : 28 + Math.floor(Math.random() * 8),
+              y: 12,
+              born: now,
+              big: Math.random() > 0.45,
+              life: 2200 + Math.random() * 800,
+            });
+            state.nextZ = now + 1400 + Math.random() * 1200;
+          }
+          if (now >= state.nextTwitch) {
+            state.twitchUntil = now + 180;
+            state.nextTwitch = now + 5200 + Math.random() * 3800;
+          }
+        }
+
+        state.zeds = state.zeds.filter((z) => now - z.born < z.life);
+        for (const z of state.zeds) {
+          const t = (now - z.born) / z.life;
+          z.y = 12 - Math.floor(t * 10);
+          z.x += Math.sin((now - z.born) / 280) > 0.7 ? 0 : 0;
+        }
+      }
+
+      function pose(now) {
+        const breathWave = Math.sin(now / 520);
+        const breath = breathWave > 0.15 ? 1 : 0;
+        const twitch = now < state.twitchUntil ? 1 : 0;
+        let grimace = false;
+        let phase = "sleep";
+        let shiftX = 0;
+        let rumple = 0;
+        let side = state.side;
+        let drawBreath = state.mode === "idle" ? breath : 0;
+
+        if (state.mode === "react") {
+          grimace = true;
+          rumple = 1;
+          const t = now - state.modeStart;
+          shiftX = t < 90 ? (side === "left" ? 1 : -1) : 0;
+        } else if (state.mode === "roll") {
+          grimace = true;
+          rumple = 1;
+          const t = (now - state.modeStart) / rollDuration();
+          if (t < 0.34) {
+            shiftX = Math.round((side === "left" ? 1 : -1) * (6 + t * 10));
+          } else if (t < 0.68) {
+            phase = "turn";
+            shiftX = 0;
+          } else {
+            side = side === "left" ? "right" : "left";
+            shiftX = Math.round((side === "left" ? -1 : 1) * (8 * (1 - t)));
+          }
+        } else if (state.mode === "settle") {
+          const t = (now - state.modeStart) / settleDuration();
+          grimace = t < 0.45;
+          rumple = t < 0.55 ? 1 : 0;
+          drawBreath = t > 0.6 ? breath : 0;
+        }
+
+        return { side, breath: drawBreath, grimace, phase, shiftX, rumple, twitch };
+      }
+
+      function render(now) {
+        const p = pose(now);
+        clearPx();
+        drawSky();
+        fillEllipse(48, 62, 32, 3.5, "o");
+        drawPillow(p.side);
+        drawPajama(p.side, p.breath, p.grimace, p.phase, p.shiftX);
+        drawBlanket(p.side, p.breath, p.rumple, p.shiftX);
+        drawHead(p.side, p.breath, p.grimace, p.phase, p.shiftX, p.twitch);
+        outline();
+        if (state.mode === "idle") drawZeds(state.zeds);
+        blit();
+      }
+
+      function frame(now) {
+        update(now);
+        render(now);
+        requestAnimationFrame(frame);
+      }
+
+      canvas.addEventListener("pointerdown", (event) => {
+        event.preventDefault();
+        startRoll(performance.now());
+      });
+
+      canvas.addEventListener("keydown", (event) => {
+        if (event.key === "Enter" || event.key === " ") {
+          event.preventDefault();
+          startRoll(performance.now());
+        }
+      });
+
+      function fitCanvas() {
+        const maxW = Math.min(window.innerWidth - 48, 576);
+        const scale = Math.max(3, Math.floor(maxW / W));
+        canvas.style.width = W * scale + "px";
+        canvas.style.height = H * scale + "px";
+      }
+
+      canvas.width = W * SCALE;
+      canvas.height = H * SCALE;
+      fitCanvas();
+      window.addEventListener("resize", fitCanvas);
+      requestAnimationFrame(frame);
+    })();
+  </script>
 </body>
 </html>
