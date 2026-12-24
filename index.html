@@ -4,162 +4,371 @@
 <meta charset="utf-8">
 <title>ベニワカレ | beniwakare.com</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="ベニワカレ（beniwakare / SnapCode）の個人サイト。プログラマー・個人開発。Webやアプリ、3D制作などを行っています。">
+<meta name="description" content="ベニワカレ（beniwakare / SnapCode）の個人サイト。プログラマー・個人開発。Webやアプリ、3D空間などを気ままに作っています。">
+<meta name="theme-color" content="#0b0c10">
 <link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Noto+Sans+JP:wght@400;500;700&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
-    color-scheme:light;
-    --bg:#f6f4f0;
-    --ink:#1c1a17;
-    --muted:#6b6560;
-    --line:#e4dfd6;
-    --card:#fff;
-    --accent:#2f4a3c;
+    color-scheme:dark;
+    --bg:#0b0c10;
+    --bg-2:#111318;
+    --ink:#f4efe6;
+    --muted:#b0a79b;
+    --faint:#8a8176;
+    --line:rgba(255,255,255,.08);
+    --line-strong:rgba(255,255,255,.16);
+    --amber:#e8a860;
+    --amber-soft:rgba(232,168,96,.08);
+    --card:rgba(17,19,24,.72);
+    --shadow:0 24px 60px rgba(0,0,0,.35);
   }
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{
     margin:0;
     min-height:100vh;
-    background:var(--bg);
     color:var(--ink);
-    font:16px/1.7 "Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    background:
+      radial-gradient(ellipse 70% 46% at 78% -8%, rgba(232,168,96,.13), transparent 58%),
+      radial-gradient(ellipse 48% 38% at 8% 92%, rgba(232,168,96,.06), transparent 55%),
+      var(--bg);
+    font:16px/1.75 "Noto Sans JP","Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic UI","Yu Gothic",Meiryo,sans-serif;
   }
   a{color:inherit}
+  img{max-width:100%;display:block}
   .wrap{
-    width:min(680px,calc(100% - 40px));
+    width:min(1080px,calc(100% - 48px));
     margin:0 auto;
-    padding:56px 0 40px;
+    padding:36px 0 48px;
   }
-  header{margin-bottom:48px}
-  .kicker{
-    margin:0 0 10px;
+  .top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:16px;
+    margin-bottom:56px;
+  }
+  .pill{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    padding:6px 12px 6px 10px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    background:rgba(255,255,255,.03);
     color:var(--muted);
-    font-size:13px;
-    letter-spacing:.14em;
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    font-size:12px;
+    letter-spacing:.08em;
+  }
+  .pill i{
+    width:7px;height:7px;border-radius:50%;
+    background:var(--amber);
+    box-shadow:0 0 12px rgba(232,168,96,.7);
+  }
+  .top small{
+    color:var(--faint);
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    font-size:12px;
+    letter-spacing:.16em;
+    text-transform:uppercase;
+  }
+  .hero{
+    display:grid;
+    gap:22px;
+    margin-bottom:68px;
+    max-width:760px;
   }
   h1{
-    margin:0 0 8px;
-    font-size:clamp(32px,6vw,44px);
-    font-weight:650;
+    margin:0;
+    font-size:clamp(52px,9vw,92px);
+    font-weight:700;
     letter-spacing:.08em;
-    line-height:1.2;
+    line-height:.95;
   }
-  .handle{
-    margin:0 0 20px;
+  .latin{
+    margin:18px 0 0;
+    color:var(--amber);
+    font-family:"Instrument Serif",Georgia,serif;
+    font-style:italic;
+    font-size:clamp(28px,4vw,40px);
+    letter-spacing:.01em;
+    line-height:1;
+  }
+  .latin span{
     color:var(--muted);
-    font-size:15px;
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    font-style:normal;
+    font-size:.48em;
+    letter-spacing:.18em;
+    text-transform:uppercase;
+    margin-left:.7em;
+    vertical-align:middle;
   }
   .lead{
-    margin:0;
-    max-width:34em;
+    margin:8px 0 0;
+    max-width:none;
+    color:var(--muted);
     font-size:16px;
+    line-height:1.9;
   }
-  section{margin:0 0 40px}
-  h2{
-    margin:0 0 14px;
-    padding-bottom:8px;
-    border-bottom:1px solid var(--line);
-    font-size:13px;
-    font-weight:600;
-    letter-spacing:.16em;
-    color:var(--muted);
-  }
-  .work{
-    display:block;
-    padding:18px 18px 16px;
-    border:1px solid var(--line);
-    border-radius:14px;
-    background:var(--card);
-    text-decoration:none;
-    transition:border-color .2s,box-shadow .2s;
-  }
-  .work:hover,.work:focus-visible{
-    border-color:#c9c1b4;
-    box-shadow:0 8px 24px rgba(28,26,23,.06);
-  }
-  .work:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .work strong{
-    display:block;
-    font-size:18px;
-    font-weight:650;
-    letter-spacing:.04em;
-  }
-  .work span{
-    display:block;
-    margin-top:4px;
-    color:var(--muted);
-    font-size:14px;
-  }
-  .links{
-    list-style:none;
-    margin:0;
-    padding:0;
-    display:grid;
-    gap:8px;
-  }
-  .links a{
+  .lead .m{display:none}
+  .label{
     display:flex;
     align-items:baseline;
     justify-content:space-between;
     gap:16px;
-    padding:14px 16px;
+    margin:0 0 18px;
+    color:var(--faint);
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    font-size:12px;
+    letter-spacing:.2em;
+    text-transform:uppercase;
+  }
+  .label b{
+    color:var(--ink);
+    font-family:"Noto Sans JP",sans-serif;
+    font-size:13px;
+    font-weight:500;
+    letter-spacing:.18em;
+  }
+  .work{
+    display:grid;
+    grid-template-columns:minmax(0,1.35fr) minmax(260px,.85fr);
+    overflow:hidden;
+    margin:0 0 72px;
     border:1px solid var(--line);
-    border-radius:12px;
+    border-radius:22px;
     background:var(--card);
     text-decoration:none;
-    transition:border-color .2s,background .2s;
+    box-shadow:var(--shadow);
+    transition:border-color .25s, transform .25s, box-shadow .25s;
   }
-  .links a:hover,.links a:focus-visible{
-    border-color:#c9c1b4;
-    background:#fbfaf7;
+  .work:hover,.work:focus-visible{
+    border-color:rgba(232,168,96,.35);
+    box-shadow:0 28px 70px rgba(0,0,0,.42), 0 0 0 1px rgba(232,168,96,.08);
   }
-  .links a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-  .links .name{font-weight:600}
-  .links .meta{color:var(--muted);font-size:14px;text-align:right}
-  footer{
-    margin-top:56px;
-    padding-top:18px;
-    border-top:1px solid var(--line);
+  .work:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
+  .shot{
+    position:relative;
+    min-height:320px;
+    overflow:hidden;
+    background:#16120e;
+  }
+  .shot img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transform:scale(1.01);
+    transition:transform .7s ease;
+  }
+  .work:hover .shot img,.work:focus-visible .shot img{transform:scale(1.06)}
+  .shot:after{
+    content:"";
+    position:absolute;inset:0;
+    background:linear-gradient(90deg,transparent 55%,rgba(11,12,16,.28));
+    pointer-events:none;
+  }
+  .copy{
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-end;
+    gap:14px;
+    padding:32px 28px 30px;
+  }
+  .tag{
+    align-self:flex-start;
+    padding:4px 9px;
+    border:1px solid var(--line);
+    border-radius:999px;
+    color:var(--amber);
+    font-family:"Space Grotesk",system-ui,sans-serif;
+    font-size:11px;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+  }
+  .copy h2{
+    margin:0;
+    font-size:clamp(24px,3vw,32px);
+    font-weight:700;
+    letter-spacing:.06em;
+    line-height:1.3;
+  }
+  .copy p{
+    margin:0;
     color:var(--muted);
+    font-size:14px;
+    line-height:1.85;
+  }
+  .cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    margin-top:8px;
+    color:var(--ink);
+    font-family:"Space Grotesk","Noto Sans JP",sans-serif;
+    font-size:14px;
+    letter-spacing:.08em;
+  }
+  .cta span{transition:transform .25s ease}
+  .work:hover .cta span,.work:focus-visible .cta span{transform:translateX(5px)}
+  .bento{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin:0 0 64px;
+  }
+  .card{
+    display:grid;
+    grid-template-columns:auto 1fr auto;
+    gap:14px;
+    align-items:center;
+    min-height:108px;
+    padding:20px 18px;
+    border:1px solid var(--line);
+    border-radius:18px;
+    background:rgba(255,255,255,.025);
+    text-decoration:none;
+    transition:border-color .2s, background .2s, transform .2s;
+  }
+  .card:hover,.card:focus-visible{
+    border-color:var(--line-strong);
+    background:rgba(232,168,96,.05);
+    transform:translateY(-2px);
+  }
+  .card:focus-visible{outline:2px solid var(--amber);outline-offset:3px}
+  .icon{
+    display:grid;
+    place-items:center;
+    width:42px;height:42px;
+    border:1px solid var(--line);
+    border-radius:12px;
+    background:rgba(255,255,255,.03);
+    color:var(--ink);
+  }
+  .icon svg{width:18px;height:18px;fill:currentColor}
+  .card strong{
+    display:block;
+    font-size:16px;
+    font-weight:600;
+    letter-spacing:.04em;
+  }
+  .card em{
+    display:block;
+    margin-top:2px;
+    color:var(--muted);
+    font-style:normal;
     font-size:13px;
   }
-  @media(max-width:560px){
-    .wrap{width:min(680px,calc(100% - 28px));padding:36px 0 28px}
-    header{margin-bottom:36px}
-    .links a{flex-direction:column;align-items:flex-start;gap:2px}
-    .links .meta{text-align:left}
+  .card small{
+    display:block;
+    margin-top:6px;
+    color:var(--faint);
+    font-size:12px;
+  }
+  .arrow{
+    color:var(--faint);
+    font-family:"Space Grotesk",sans-serif;
+    transition:transform .2s, color .2s;
+  }
+  .card:hover .arrow,.card:focus-visible .arrow{
+    color:var(--amber);
+    transform:translateX(4px);
+  }
+  footer{
+    display:flex;
+    justify-content:space-between;
+    gap:16px;
+    padding-top:20px;
+    border-top:1px solid var(--line);
+    color:var(--faint);
+    font-family:"Space Grotesk","Noto Sans JP",sans-serif;
+    font-size:12px;
+    letter-spacing:.08em;
+  }
+  @media(max-width:860px){
+    .wrap{width:min(1080px,calc(100% - 32px));padding:24px 0 36px}
+    .top{margin-bottom:36px}
+    .top small{display:none}
+    .hero{margin-bottom:44px}
+    .lead{max-width:none;font-size:15px}
+    .lead .m{display:revert}
+    .work{grid-template-columns:1fr;margin-bottom:48px}
+    .shot{min-height:220px;aspect-ratio:16/10}
+    .shot:after{background:linear-gradient(180deg,transparent 50%,rgba(11,12,16,.45))}
+    .copy{padding:22px 20px 22px}
+    .bento{grid-template-columns:1fr;margin-bottom:44px}
+    footer{flex-direction:column;gap:6px}
+  }
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    .shot img,.cta span,.card,.arrow{transition:none}
+    .work:hover .shot img,.work:focus-visible .shot img{transform:none}
   }
 </style>
 </head>
 <body>
   <div class="wrap">
-    <header>
-      <p class="kicker">beniwakare.com</p>
-      <h1>ベニワカレ</h1>
-      <p class="handle">beniwakare / SnapCode</p>
-      <p class="lead">プログラマー・個人開発。Webやアプリ、3D制作などを行っています。</p>
+    <div class="top">
+      <div class="pill"><i></i> beniwakare.com / SnapCode</div>
+      <small>Personal site</small>
+    </div>
+
+    <header class="hero">
+      <div>
+        <h1>ベニワカレ</h1>
+        <p class="latin">beniwakare <span>SnapCode</span></p>
+      </div>
+      <p class="lead">プログラマー・個人開発。<br>Webやアプリ、3D空間などを<br class="m">気ままに作っています。</p>
     </header>
 
-    <section aria-labelledby="works">
-      <h2 id="works">作成物</h2>
-      <a class="work" href="./room1k/">
-        <strong>夜の1K 3Dルーム</strong>
-        <span>ブラウザで歩ける3D空間 / Three.js</span>
+    <p class="label"><b>作成物</b><span>Works</span></p>
+    <a class="work" href="./room1k/">
+      <div class="shot">
+        <picture>
+          <source srcset="./assets/room1k-thumb.webp" type="image/webp">
+          <img src="./assets/room1k-thumb.jpg" alt="夜の1K 3Dルームの室内。デスクライトと本棚、夜の窓が見える。" width="1400" height="876">
+        </picture>
+      </div>
+      <div class="copy">
+        <span class="tag">3D / Three.js</span>
+        <h2>夜の1K 3Dルーム</h2>
+        <p>ブラウザで歩ける、夜の1Kアパート。照明のオンオフやドアの開閉もできます。</p>
+        <div class="cta">部屋に入る <span>→</span></div>
+      </div>
+    </a>
+
+    <p class="label"><b>活動場所</b><span>Links</span></p>
+    <div class="bento">
+      <a class="card" href="https://x.com/beniwakare" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+        <span><strong>X</strong><em>@beniwakare</em><small>日常・開発のこと</small></span>
+        <span class="arrow">→</span>
       </a>
-    </section>
+      <a class="card" href="https://x.com/beniwakare_lab" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.727-8.835L1.254 2.25H8.08l4.253 5.622L18.244 2.25zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg></span>
+        <span><strong>X (Lab)</strong><em>@beniwakare_lab</em><small>実験・制作メモ</small></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://github.com/chiyabeniwakare" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 .5C5.73.5.5 5.74.5 12.02c0 5.1 3.29 9.42 7.86 10.95.58.1.79-.25.79-.56v-2.17c-3.2.7-3.87-1.37-3.87-1.37-.53-1.34-1.28-1.7-1.28-1.7-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.2 1.77 1.2 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.2-3.1-.12-.3-.52-1.48.11-3.08 0 0 .97-.31 3.18 1.18a11 11 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.64 1.6.24 2.78.12 3.08.75.81 1.2 1.84 1.2 3.1 0 4.43-2.69 5.4-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.52 11.52 0 0 0 23.5 12.02C23.5 5.74 18.27.5 12 .5z"/></svg></span>
+        <span><strong>GitHub</strong><em>chiyabeniwakare</em><small>コード・公開リポジトリ</small></span>
+        <span class="arrow">→</span>
+      </a>
+      <a class="card" href="https://www.youtube.com/@beniwakare" rel="noopener noreferrer">
+        <span class="icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31.5 31.5 0 0 0 0 12a31.5 31.5 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31.5 31.5 0 0 0 24 12a31.5 31.5 0 0 0-.5-5.8zM9.75 15.5v-7l6.5 3.5-6.5 3.5z"/></svg></span>
+        <span><strong>YouTube</strong><em>べにの書斎</em><small>ゲーム配信・動画</small></span>
+        <span class="arrow">→</span>
+      </a>
+    </div>
 
-    <section aria-labelledby="links">
-      <h2 id="links">活動場所</h2>
-      <ul class="links">
-        <li><a href="https://x.com/beniwakare" rel="noopener noreferrer"><span class="name">X</span><span class="meta">@beniwakare</span></a></li>
-        <li><a href="https://x.com/beniwakare_lab" rel="noopener noreferrer"><span class="name">X (Lab)</span><span class="meta">@beniwakare_lab</span></a></li>
-        <li><a href="https://github.com/chiyabeniwakare" rel="noopener noreferrer"><span class="name">GitHub</span><span class="meta">chiyabeniwakare</span></a></li>
-        <li><a href="https://www.youtube.com/@beniwakare" rel="noopener noreferrer"><span class="name">YouTube</span><span class="meta">べにの書斎</span></a></li>
-      </ul>
-    </section>
-
-    <footer>© beniwakare / SnapCode</footer>
+    <footer>
+      <span>© beniwakare / SnapCode</span>
+      <span>beniwakare.com</span>
+    </footer>
   </div>
 </body>
 </html>
