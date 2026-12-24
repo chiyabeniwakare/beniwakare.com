@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>夜の1K 3Dルーム | beniwakare.com</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="description" content="ブラウザで歩ける夜の1Kの3D空間。Three.jsで制作。">
+<link rel="icon" href="data:,">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%;overflow:hidden;background:#0c0a08;color:#efe6d6;font:15px/1.5 "Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+  canvas{display:block;position:fixed;inset:0;width:100%;height:100%;outline:none}
+  #ui{position:fixed;top:12px;left:12px;right:148px;display:flex;flex-wrap:wrap;gap:6px;z-index:2;opacity:0;transition:opacity .8s}
+  @media(max-width:720px){#ui{right:12px}}
+  #ui.on{opacity:1}
+  #ui button{min-height:36px;padding:0 13px;border:0;border-radius:9px;background:rgba(18,14,11,.62);color:#cfc4b2;font:inherit;font-size:13px;cursor:pointer;transition:background .25s,color .25s}
+  #ui button[aria-pressed=true]{background:#f0cf94;color:#2a1d0e}
+  #ui button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media(pointer:coarse){#ui button{min-height:44px;font-size:14px}}
+  #hint{position:fixed;bottom:14px;right:16px;font-size:13px;color:#cdbfa9;text-shadow:0 1px 4px #000;z-index:2;transition:opacity 1.2s;pointer-events:none;text-align:right;max-width:55vw}
+  #stick{position:fixed;left:22px;bottom:26px;width:112px;height:112px;border-radius:50%;background:rgba(240,225,200,.09);border:1px solid rgba(240,225,200,.22);z-index:2;touch-action:none}
+  #knob{position:absolute;left:34px;top:34px;width:42px;height:42px;border-radius:50%;background:rgba(240,225,200,.42)}
+  #load{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:16px;z-index:5;background:#0c0a08;transition:opacity 1.1s}
+  #win{width:74px;height:92px;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:5px;padding:5px;background:#241b13}
+  #win i{background:#17120d;transition:background .5s,box-shadow .5s}#win i.on{background:#f0cf94;box-shadow:0 0 22px rgba(240,190,110,.35)}
+  #msg{font-size:14px;color:#b9ab95;min-height:1.5em;text-align:center;max-width:80vw}
+  #back{position:fixed;top:12px;right:12px;z-index:3;padding:7px 11px;border-radius:9px;background:rgba(18,14,11,.62);color:#cdbfa9;font-size:12px;letter-spacing:.04em;text-decoration:none;opacity:.78;transition:opacity .25s,color .25s,background .25s}
+  #back:hover,#back:focus-visible{opacity:1;color:#efe6d6;background:rgba(18,14,11,.82)}
+  #back:focus-visible{outline:2px solid #fff;outline-offset:2px}
+  @media(max-width:720px){#back{top:auto;left:50%;right:auto;bottom:148px;transform:translateX(-50%)}}
+</style>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+</head>
+<body>
+<div id="ui" role="group" aria-label="照明"></div>
+<div id="stick" hidden><div id="knob"></div></div>
+<div id="hint"></div>
+<a id="back" href="/">← beniwakare.com</a>
+<div id="load"><div id="win"><i></i><i></i><i></i><i></i></div><div id="msg">部屋を組み立てています</div></div>
+<script>
+  // 途中で止まったら、黒い画面のままにせず理由を出す
+  function showErr(m){ var l=document.getElementById('load'); if(!l){ return; } l.style.opacity=1; document.getElementById('msg').textContent='表示できませんでした：'+m; }
+  if(location.protocol==='file:') showErr('サーバーに置いてから、http(s) のアドレスで開いてください');
+  addEventListener('error',function(e){ showErr(e.message||'ファイルを読み込めません'); });
+  addEventListener('unhandledrejection',function(e){ showErr(e.reason&&e.reason.message||e.reason); });
+</script>
+<script type="module" src="./main.js"></script>
+</body>
+</html>
