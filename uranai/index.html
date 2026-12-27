@@ -34,6 +34,13 @@ input{display:block;width:100%;border:1px solid #c8c5b8;border-radius:8px;font:1
 .row.pick:active{background:#f3e0b0}
 .row .go{color:#906126;font:22px/1 sans-serif;padding:0 2px}
 #boardHint{display:block;margin:0 0 8px;color:#536672;font:13px/1.6 sans-serif}
+#boardSearch{margin:8px 0 4px;text-align:left}
+#boardSearch label{display:block;margin:0 0 6px;font:13px sans-serif;letter-spacing:.04em;color:#536672}
+#nameSearch{height:44px;padding:10px 12px}
+#searchCount{display:block;margin:6px 0 0;color:#536672;font:13px/1.5 sans-serif}
+#fullRankingLink{display:block;margin:8px auto 2px;font:14px sans-serif;color:#245467;text-align:center;text-underline-offset:4px}
+#who{margin:0 0 8px;color:#536672;font:15px/1.6 sans-serif;text-align:center}
+a.plain{display:inline-block;text-align:center}
 .added{background:#faedc9}.danger{background:#913d38}
 body:has(#result:not([hidden]),#thanks:not([hidden])) main{margin-top:6px}
 body:has(#result:not([hidden]),#thanks:not([hidden])) h1{font-size:clamp(29px,3vw,46px)}
@@ -91,7 +98,8 @@ body:has(#board[open],#gate[open]) #dawn{display:block}
 #board::backdrop{background:transparent}
 #board[open]{position:fixed;inset:37dvh 0 auto;margin:0 auto;width:min(91%,550px);max-height:59dvh;display:flex;flex-direction:column;box-shadow:0 16px 40px #61372b38;animation:showBoard .72s 3.05s ease-out both}
 #board h2{margin-bottom:6px}
-#board #list{min-height:48px;max-height:none}
+#board #list{min-height:48px;max-height:none;flex:1 1 auto;overflow:auto}
+#board #boardSearch,#board #fullRankingLink,#board .tools,#board h2,#boardHint,#board form{flex:none}
 #board .primary{background:linear-gradient(115deg,#944631,#ac5a35)}
 @keyframes lightUp{from{opacity:0}to{opacity:1}}
 @keyframes setMoon{
@@ -227,7 +235,7 @@ main.bird .trail{height:clamp(100px,14svh,128px);--bug:clamp(100px,27vw,126px)}
 main.bird #birdArt{width:100%;height:auto}
 #birdSnow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
 body.previewing{padding-bottom:calc(205px + env(safe-area-inset-bottom))}
-.previewing #board .tools button,.previewing #register,.previewing #again,.previewing #backBoard,.previewing header nav,.previewing #entryName,.previewing #closedNote,.previewing #thanks,.previewing #boardHint{display:none}
+.previewing #board .tools button,.previewing #register,.previewing #again,.previewing #backBoard,.previewing #backRanking,.previewing header nav,.previewing #entryName,.previewing #closedNote,.previewing #thanks,.previewing #boardHint,.previewing #boardSearch,.previewing #fullRankingLink,.previewing #who{display:none}
 .previewing header{justify-content:center;padding:12px}
 #previewBar{position:fixed;bottom:0;left:0;right:0;background:#091c32f7;border-top:1px solid #cead7394;z-index:4;padding:10px 10px calc(10px + env(safe-area-inset-bottom));font:14px sans-serif;max-height:43dvh;overflow:auto}
 #ranges{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:850px;margin:auto}
@@ -287,12 +295,12 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 <div><label for="sign"><svg viewBox="0 0 30 30"><path d="M5 21L11 7L23 12L25 24L5 21L23 12"/><g fill="#fffcf3"><circle cx="5" cy="21" r="3"/><circle cx="11" cy="7" r="2.5"/><circle cx="23" cy="12" r="3"/><circle cx="25" cy="24" r="2"/></g></svg>星座</label><div class="select"><select id="sign" required><option value="">星座を選択</option></select></div></div>
 <div><label for="eto"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><circle cx="15" cy="15" r="8" stroke-dasharray="1 3.19"/><path d="M15 9L17 13L21 15L17 17L15 21L13 17L9 15L13 13Z"/></svg>干支</label><div class="select"><select id="eto" required><option value="">干支を選択</option></select></div></div>
 <div><label for="blood"><svg viewBox="0 0 30 30"><path d="M15 2C13 8 6 13 6 18a9 9 0 0 0 18 0C24 13 17 8 15 2ZM10 18q0 4 4 5"/></svg>血液型</label><div class="select"><select id="blood" required><option value="">血液型を選択</option></select></div></div>
-</div><div id="entryName"><label for="entryNickname">ランキングに載せる名前</label><input id="entryNickname" placeholder="ニックネームを入力" maxlength="24" minlength="1" autocomplete="off" pattern=".*\S.*"><small id="entryRegInfo">順位と運勢は、1月1日の公開まで表示されません。</small></div>
+</div><div id="entryName"><label for="entryNickname">ランキングに載せる名前</label><input id="entryNickname" placeholder="ニックネームを入力" maxlength="24" minlength="1" autocomplete="off" pattern=".*\S.*"><small id="entryRegInfo">順位と運勢は、公開まで表示されません。</small></div>
 <p id="closedNote" hidden>現在、登録受付を停止しています。</p>
 <div role="alert" id="entryNotice"></div>
 <button class="primary" id="divine"><img src="left.webp" alt=""><span id="divineLabel">登録する</span><img src="rabbit.webp" alt=""></button></form></section></div>
-<section hidden id="thanks" tabindex="-1"><h2>登録が完了しました</h2><p id="thanksLead">お名前と組み合わせを受け付けました。</p><p>ランキングと2027年の運勢は、1月1日に公開されます。公開まで、どうぞ楽しみにお待ちください。</p><button class="plain" id="thanksAgain">入力画面に戻る</button></section>
-<section hidden id="result" tabindex="-1"><h2 id="combo"></h2><div id="items"></div><form id="register"><label for="nickname">ランキングに載せる名前</label><input id="nickname" placeholder="ニックネームを入力" maxlength="24" autocomplete="off" required pattern=".*\S.*"><small id="regInfo">登録すると名前と順位がランキングに表示されます。</small><button id="save" class="primary">結果を登録する</button><div role="alert" id="notice"></div></form><button class="plain" id="again">もう一度占う</button><button class="plain" id="backBoard" hidden>ランキングに戻る</button></section></main><canvas hidden id="birdSnow" aria-hidden="true"></canvas>
+<section hidden id="thanks" tabindex="-1"><h2>登録が完了しました</h2><p id="thanksLead">お名前と組み合わせを受け付けました。</p><p>ランキングと2027年の運勢は、公開までお待ちください。公開をお楽しみに！</p><button class="plain" id="thanksAgain">入力画面に戻る</button></section>
+<section hidden id="result" tabindex="-1"><p id="who" hidden></p><h2 id="combo"></h2><div id="items"></div><form id="register"><label for="nickname">ランキングに載せる名前</label><input id="nickname" placeholder="ニックネームを入力" maxlength="24" autocomplete="off" required pattern=".*\S.*"><small id="regInfo">登録すると名前と順位がランキングに表示されます。</small><button id="save" class="primary">結果を登録する</button><div role="alert" id="notice"></div></form><button class="plain" id="again">もう一度占う</button><button class="plain" id="backBoard" hidden>ランキングに戻る</button><a class="plain" id="backRanking" href="./ranking.html" hidden>全ランキングに戻る</a></section></main><canvas hidden id="birdSnow" aria-hidden="true"></canvas>
 <dialog id="previewGate" aria-labelledby="previewTitle">
 <h2 id="previewTitle">演出の確認</h2>
 <form id="previewLogin">
@@ -334,6 +342,12 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 <dialog id="board" aria-labelledby="boardtitle"><h2 id="boardtitle">みんなのランキング</h2>
 <small id="boardHint">行をタップすると、その人の運勢が見られます。</small>
 <div class="tools"><small>2027年の運勢</small><button id="adminBtn">管理者</button><button onclick="loadBoard()">更新</button></div>
+<a id="fullRankingLink" href="./ranking.html" hidden>全ランキングを別ページで見る</a>
+<div id="boardSearch">
+<label for="nameSearch">名前で探す</label>
+<input id="nameSearch" type="search" placeholder="名前の一部を入力" autocomplete="off" enterkeyhint="search">
+<small id="searchCount" hidden></small>
+</div>
 <div id="list" aria-live="polite"></div>
 <form method="dialog"><button class="primary">閉じる</button></form></dialog>
 <dialog id="manage" aria-labelledby="manageTitle">
@@ -414,7 +428,7 @@ new ResizeObserver(()=>{if(!snow.hidden)startSnow()}).observe(snow);
 document.addEventListener('visibilitychange',startSnow);
 motion.addEventListener('change',startSnow);
 
-function showResult(active,rank=0){document.querySelector('main').classList.toggle('snowing',active&&rank>=501&&rank<=576);document.querySelector('main').classList.toggle('top100',active&&rank>=1&&rank<=100);document.querySelector('main').classList.toggle('ladybug',active&&rank>=101&&rank<=200);document.querySelector('main').classList.toggle('popResult',active&&rank>=201&&rank<=300);document.querySelector('main').classList.toggle('bird',active&&rank>=401&&rank<=500);document.querySelector('main').classList.toggle('mantis',active&&rank>=301&&rank<=400);el('thanks').hidden=true;el('entry').hidden=active;el('result').hidden=!active;el(active?'result':'sign').focus({preventScroll:true});window.scrollTo(0,0);startSnow()}
+function showResult(active,rank=0){document.querySelector('main').classList.toggle('snowing',active&&rank>=501&&rank<=576);document.querySelector('main').classList.toggle('top100',active&&rank>=1&&rank<=100);document.querySelector('main').classList.toggle('ladybug',active&&rank>=101&&rank<=200);document.querySelector('main').classList.toggle('popResult',active&&rank>=201&&rank<=300);document.querySelector('main').classList.toggle('bird',active&&rank>=401&&rank<=500);document.querySelector('main').classList.toggle('mantis',active&&rank>=301&&rank<=400);el('thanks').hidden=true;el('entry').hidden=active;el('result').hidden=!active;if(!active){el('who').hidden=true;el('who').textContent='';el('backRanking').hidden=true}el(active?'result':'sign').focus({preventScroll:true});window.scrollTo(0,0);startSnow()}
 function fortuneOf(combo,rank){
  if(combo&&fortunes[combo])return{combo,rank:fortunes[combo][0],message:fortunes[combo][1]};
  const hit=Object.entries(fortunes).find(([,v])=>v[0]===Number(rank));
@@ -436,7 +450,9 @@ function revealFortune(combo,rankHint,fromRanking=false){
  selected=found.combo;el('notice').textContent='';
  el('register').hidden=fromRanking||document.body.classList.contains('previewing');
  el('again').hidden=fromRanking;
- el('backBoard').hidden=!fromRanking;
+ el('backBoard').hidden=!fromRanking||fromRankingPage;
+ el('backRanking').hidden=!fromRankingPage;
+ el('who').hidden=true;el('who').textContent='';
  fromBoard=fromRanking;
  showResult(true,found.rank);
  if(!fromRanking&&!document.body.classList.contains('previewing'))statusCheck().catch(err=>el('notice').textContent=err.message)
@@ -457,7 +473,7 @@ function applyEntryMode(){
  el('divineLabel').textContent=registering?'登録する':'運勢を占う';
  el('intro').textContent=registering?(acceptingNow?'星座・干支・血液型を選んで、ランキングに載せる名前を入力してください。':'星座・干支・血液型の登録は、現在受け付けていません。'):'星座・干支・血液型を選んでください。';
  el('closedNote').hidden=!(registering&&!acceptingNow);
- el('entryRegInfo').textContent=acceptingNow?'順位と運勢は、1月1日の公開まで表示されません。':''
+ el('entryRegInfo').textContent=acceptingNow?'順位と運勢は、公開まで表示されません。':''
 }
 el('form').onsubmit=async e=>{
  e.preventDefault();
@@ -477,17 +493,17 @@ el('form').onsubmit=async e=>{
  }catch(err){el('entryNotice').textContent=err.message}
  finally{applyEntryMode()}
 };
-el('again').onclick=()=>{fromBoard=false;rankingReturn=false;showResult(false)};
+el('again').onclick=()=>{fromBoard=false;fromRankingPage=false;rankingReturn=false;showResult(false)};
 el('thanksAgain').onclick=()=>{el('thanks').hidden=true;el('entry').hidden=false;el('sign').focus({preventScroll:true});window.scrollTo(0,0)};
 el('backBoard').onclick=()=>{
- showResult(false);fromBoard=false;
+ showResult(false);fromBoard=false;fromRankingPage=false;
  el('dawn').classList.add('still');
  board.classList.add('alreadyDay');
  if(!board.open)board.showModal();
  rankingReturn=false;
  loadBoard()
 };
-let selected='',targetId,revision=0,fromBoard=false,rankingReturn=false,acceptingNow=true;
+let selected='',targetId,revision=0,fromBoard=false,fromRankingPage=false,rankingReturn=false,acceptingNow=true,boardRows=[];
 const previewRequested=new URLSearchParams(location.search).get('preview')==='1';
 async function api(method='GET',body){
  const resp=await fetch('https://beniwakare-uranai-api.dradio.workers.dev',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(method==='DELETE'?{...body,action:'delete'}:body??{action:'public'})});
@@ -568,8 +584,9 @@ el('unlock').onsubmit=async e=>{
  }finally{el('unlockButton').disabled=false}
 };
 function clearBoard(){
- revision++;boardKey='';targetId=null;adminRows=[];el('summary').textContent='';el('adminKey').value='';
+ revision++;boardKey='';targetId=null;adminRows=[];boardRows=[];el('summary').textContent='';el('adminKey').value='';
  el('list').replaceChildren();el('target').textContent='';
+ el('nameSearch').value='';el('searchCount').hidden=true;el('searchCount').textContent='';
 }
 let returnTimer;
 function exitRanking(event){
@@ -608,17 +625,38 @@ async function loadBoard(){
  }catch{if(version===revision)el('list').textContent='一覧を取得できませんでした。「更新」を押してください。'}
 }
 function openBoardResult(row){
- rankingReturn=true;
+ rankingReturn=true;fromRankingPage=false;
  if(manage.open)manage.close();
  if(el('remove').open)el('remove').close();
  if(board.open)board.close();
  revealFortune(row.combo,row.rank,true)
 }
+function searchQuery(){return (el('nameSearch').value||'').trim().toLowerCase()}
+function visibleBoardRows(){
+ const q=searchQuery();
+ if(!q)return boardRows;
+ return boardRows.filter(r=>String(r.name||'').toLowerCase().includes(q))
+}
+function updateSearchCount(shown){
+ const count=el('searchCount'),q=searchQuery();
+ if(!q){count.hidden=true;count.textContent='';return}
+ count.hidden=false;
+ count.textContent=shown+'件 / 全'+boardRows.length+'件'
+}
 function renderBoard(rows){
- const list=el('list');
- list.textContent=rows.length?'':'まだ登録はありません。';
-
- for(const r of rows){
+ if(Array.isArray(rows))boardRows=rows.slice();
+ const list=el('list'),shown=visibleBoardRows();
+ updateSearchCount(shown.length);
+ if(!boardRows.length){
+ list.textContent='まだ登録はありません。';
+ return
+ }
+ if(!shown.length){
+ list.textContent='該当する名前が見つかりません';
+ return
+ }
+ list.replaceChildren();
+ for(const r of shown){
  const row=document.createElement('div'),del=part('button','削除'),go=part('span','›');
  row.className='row pick';
  row.tabIndex=0;
@@ -639,6 +677,7 @@ function renderBoard(rows){
  del.hidden=!boardKey;list.append(row)
  }
 }
+el('nameSearch').addEventListener('input',()=>{if(board.open)renderBoard()});
 el('register').onsubmit=async e=>{
  e.preventDefault();if(document.body.classList.contains('previewing')||fromBoard)return;const button=e.submitter||el('save');button.disabled=true;
  const status=el('notice');status.textContent='';
@@ -663,7 +702,26 @@ function setStatus(s){
  el('save').disabled=!s.accepting;
  el('nickname').disabled=!s.accepting;
  el('regInfo').textContent=!s.accepting?'現在、登録受付を停止しています。':s.public?'登録すると名前と順位がランキングに表示されます。':'現在は非公開です。公開時には名前と順位が表示されます。';
+ el('fullRankingLink').hidden=!s.public;
  applyEntryMode();
+}
+function sharedFortuneParams(){
+ const params=new URLSearchParams(location.search);
+ const combo=params.get('combo'),rank=params.get('rank'),name=params.get('name');
+ if(!combo&&!rank)return null;
+ return{combo,rank,name}
+}
+function openSharedFortune(s){
+ const shared=sharedFortuneParams();
+ if(!shared||!s||!s.public||previewRequested)return;
+ try{
+ fromRankingPage=true;
+ revealFortune(shared.combo,shared.rank,true);
+ if(shared.name){
+ el('who').hidden=false;
+ el('who').textContent=shared.name+' さんの運勢';
+ }
+ }catch(err){fromRankingPage=false;el('entryNotice').textContent=err.message}
 }
 async function statusCheck(){
  const s=await api('POST',{action:'status'});
@@ -783,6 +841,6 @@ if(new URLSearchParams(location.search).get('preview')==='1'){
  };
 }else{
  applyEntryMode();
- statusCheck().catch(err=>{el('entryNotice').textContent=err.message});
+ statusCheck().then(openSharedFortune).catch(err=>{el('entryNotice').textContent=err.message});
 }
 </script></html>
