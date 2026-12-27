@@ -32,11 +32,10 @@
   ::selection{background:#141413;color:#F8F8F6}
   a{color:inherit;text-underline-offset:.22em;text-decoration-thickness:1px}
   a:focus-visible{outline:2px solid var(--focus);outline-offset:4px}
-  img{display:block;max-width:100%;height:auto}
   .page{
     width:min(760px,calc(100% - 72px));
     margin:0 auto;
-    padding:72px 0 48px;
+    padding:88px 0 56px;
   }
   h1{
     margin:0;
@@ -59,7 +58,7 @@
     line-height:1.95;
   }
   section{
-    margin-top:72px;
+    margin-top:80px;
     padding-top:28px;
     border-top:1px solid var(--line);
   }
@@ -73,28 +72,6 @@
   }
   .about p{margin:0;max-width:36em;font-size:15px;line-height:1.95}
   .about .by{margin-top:10px;color:var(--slate);font-size:13px;letter-spacing:.04em}
-  .plate{margin:0}
-  .plate a.photo{display:block}
-  .plate img{width:100%;background:#ecebe7}
-  figcaption{
-    display:flex;
-    flex-wrap:wrap;
-    align-items:baseline;
-    gap:8px 18px;
-    margin-top:16px;
-    color:var(--slate);
-    font-size:13px;
-    line-height:1.6;
-  }
-  figcaption a{
-    color:var(--ink);
-    font-family:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
-    font-size:18px;
-    font-weight:500;
-    letter-spacing:.08em;
-    text-decoration:none;
-  }
-  figcaption a:hover{text-decoration:underline}
   .index{
     list-style:none;
     margin:0;
@@ -114,7 +91,7 @@
   .who{font-weight:500}
   .where{color:var(--slate);font-size:14px}
   footer{
-    margin-top:64px;
+    margin-top:72px;
     padding-top:20px;
     border-top:1px solid var(--line);
     color:var(--slate);
@@ -124,14 +101,13 @@
   @media(max-width:800px){
     .page{
       width:min(760px,calc(100% - 40px));
-      padding:40px 0 32px;
+      padding:48px 0 36px;
     }
     h1{font-size:40px}
     .intro{margin-top:16px}
-    section{margin-top:48px;padding-top:22px}
+    section{margin-top:52px;padding-top:22px}
     h2{font-size:20px;margin-bottom:14px}
-    figcaption a{font-size:17px}
-    footer{margin-top:48px}
+    footer{margin-top:52px}
   }
 </style>
 </head>
@@ -147,22 +123,6 @@
       <h2 id="about">仕事</h2>
       <p>プログラマー・個人開発。<br>Webやアプリ、3D空間などを制作しています。</p>
       <p class="by">SnapCode</p>
-    </section>
-
-    <section aria-labelledby="works">
-      <h2 id="works">作成物</h2>
-      <figure class="plate">
-        <a class="photo" href="./room1k/">
-          <picture>
-            <source srcset="./assets/room1k-thumb.webp" type="image/webp">
-            <img src="./assets/room1k-thumb.jpg" alt="夜の1Kの室内。デスク、本棚、夜の窓。" width="1400" height="876">
-          </picture>
-        </a>
-        <figcaption>
-          <a href="./room1k/">夜の1K</a>
-          <span>ブラウザで歩ける3Dの部屋</span>
-        </figcaption>
-      </figure>
     </section>
 
     <section aria-labelledby="links">
