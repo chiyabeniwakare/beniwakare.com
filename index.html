@@ -80,6 +80,7 @@
     border-bottom:1px solid var(--line);
     text-decoration:none;
   }
+  .works .index a{grid-template-columns:minmax(0,1fr) auto}
   .index a:hover .who{text-decoration:underline}
   .who{font-weight:500}
   .where{color:var(--slate);font-size:14px}
@@ -114,6 +115,13 @@
     <section class="about" aria-labelledby="about">
       <h2 id="about">仕事</h2>
       <p>プログラマー・個人開発。<br>Webやアプリ、3D空間などを制作しています。</p>
+    </section>
+
+    <section class="works" aria-labelledby="works">
+      <h2 id="works">公開中</h2>
+      <ul class="index">
+        <li><a href="./uranai/"><span class="who">2027年beniwakare占い</span><span class="where">星座・干支・血液型</span></a></li>
+      </ul>
     </section>
 
     <section aria-labelledby="links">
