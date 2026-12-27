@@ -1,0 +1,684 @@
+<!doctype html><html lang="ja" data-ranking="private"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>beniwakareが勝手に決める2027年あなたの運勢</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff8e6;background:#0a2036;min-height:100svh;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;position:relative;isolation:isolate;padding-bottom:90px}header{display:flex;align-items:center;justify-content:space-between;padding:26px 4%;font-size:21px;letter-spacing:.14em}header span,button,label{display:flex;align-items:center;gap:10px}svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round}header svg{color:#f8d99b;width:36px;height:36px}button,select{font:inherit;color:inherit;cursor:pointer}button{border:0;background:none;justify-content:center}header button{font:15px sans-serif;gap:7px;padding:10px}header button svg{width:20px;height:20px;color:inherit}button:hover{filter:brightness(1.16)}header button:hover{text-decoration:underline}
+.moon{position:absolute;top:12%;right:10%;width:clamp(120px,16vw,270px);height:auto;stroke:none;z-index:-1}
+main{text-align:center;margin:clamp(33px,7vh,110px) auto 0;width:min(92%,890px)}
+.orn{display:flex;align-items:center;justify-content:center;gap:16px;color:#f3d59a;font-size:20px;letter-spacing:.18em}.orn:before,.orn:after{content:"";width:72px;height:1px;background:linear-gradient(90deg,transparent,#dbb873)}.orn:after{transform:rotate(180deg)}
+h1{font-weight:500;line-height:1.3;letter-spacing:.09em;font-size:clamp(38px,5vw,76px);margin:12px 0 15px;text-shadow:0 3px 28px #0a233d}h1 b{font:normal 1.26em Georgia,serif;letter-spacing:.045em;color:#ffdf9e;margin-right:.1em}
+.intro{font-size:18px;letter-spacing:.12em;line-height:1.9;margin:0}
+section,dialog{color:#122d42;background:#fffcf3;border-radius:18px;outline:1px solid #d7bb81;outline-offset:-8px;box-shadow:0 16px 48px #04162944;padding:46px 49px 38px;margin:42px auto 0;position:relative}
+section:before{content:'✦';position:absolute;top:-17px;left:calc(50% - 17px);background:#fffcf3;border:1px solid #d5b572;transform:rotate(45deg);width:32px;line-height:32px;color:#bc9147;border-radius:5px;font-size:22px}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}label{font-size:19px;font-weight:bold;letter-spacing:.1em;margin-bottom:12px}label svg{color:#a27835}select{display:block;width:100%;border:1px solid #c8c5b8;border-radius:8px;font:16px sans-serif;padding:0 34px 0 16px;height:55px;appearance:none;background:#fff}select:invalid{color:#62717b}.select{position:relative}.select:after{content:'';position:absolute;right:19px;top:20px;width:8px;height:8px;border:solid #275061;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);pointer-events:none}
+.primary{background:linear-gradient(110deg,#153851,#155060);color:#fff7e3;border-radius:40px;margin:33px auto 0;min-height:60px;width:min(340px,100%);letter-spacing:.16em;font-size:19px;font-weight:bold;box-shadow:0 5px 14px #13384a27;gap:19px}.primary:before,.primary:after{content:"✦";color:#f7d695;font-size:15px}
+dialog{width:min(90%,470px);border:none;margin:auto;padding:36px;text-align:center}dialog::backdrop{background:#031527ab}dialog p,article p{line-height:1.95;text-align:left}h2{font-size:23px;margin:0 0 15px;letter-spacing:.09em}article{max-width:590px;margin:auto}article+article{border-top:1px solid #ddc89e;padding-top:20px}strong{font-size:42px;color:#976927}small{font:14px sans-serif}h3{margin:12px 0 0;letter-spacing:.14em}article p{margin:8px auto 18px;font-size:18px}#result{max-width:706px}#result:focus{outline:1px solid #d7bb81}
+@media(max-width:900px){section{padding:38px 28px}.fields{gap:14px}.moon{right:3%}select{padding-left:10px}}
+@media(max-width:720px){body{padding-bottom:65px}header{font-size:17px;padding:16px 5%}header svg{width:29px}header button{font-size:14px;padding-right:0}.moon{width:90px;right:4%;top:60px}main{margin-top:34px;width:89%}h1{font-size:9.1vw;margin:12px 0}.intro{font-size:15px;letter-spacing:.02em}.fields{grid-template-columns:1fr;gap:17px}section{margin-top:34px;padding:31px 25px 28px}label{font-size:17px;margin-bottom:6px;gap:8px}label svg{width:24px;height:24px}select{height:49px;padding-left:14px}.select:after{top:17px}.primary{margin-top:24px;min-height:54px;font-size:17px}.orn{font-size:15px}.orn:before,.orn:after{width:40px}h2{font-size:19px}article p{font-size:17px}}
+nav,.tools{display:flex;align-items:center;justify-content:space-between;gap:12px}
+#ranking{border:1px solid #e2c89199;border-radius:32px;padding:9px 17px;color:#ffe4af}
+#ranking svg{color:inherit}
+#register{border-top:1px solid #c5a46b80;margin:20px auto 0;padding-top:20px;max-width:420px}
+input{display:block;width:100%;border:1px solid #c8c5b8;border-radius:8px;font:16px sans-serif;padding:13px;color:#153851}
+#register small{display:block;margin:10px 0;color:#536672}
+#register button,#board .primary,#remove .primary{margin-top:16px;min-height:50px}
+.plain,.tools button{font-size:16px;text-decoration:underline;text-underline-offset:4px;color:#245467}
+.plain{margin:18px auto 0;padding:6px}
+[role=alert]:not(:empty){margin-top:12px;color:#9b3831}
+#board{width:min(94%,570px);padding:32px 26px}
+.tools button{padding:10px}
+#list{max-height:50svh;overflow:auto;border-block:1px solid #dbc9a8;padding:12px 0;overscroll-behavior:contain}
+.row{display:grid;align-items:center;grid-template-columns:70px 1fr auto;text-align:left;padding:5px;gap:8px;font:16px sans-serif}
+.row+.row{border-top:1px solid #e9dfca}.row span{overflow-wrap:anywhere}
+.row b{color:#906126;font-size:18px}.row button{font-size:14px;padding:12px 9px;color:#93423a}
+.added{background:#faedc9}.danger{background:#913d38}
+body:has(#result:not([hidden])) main{margin-top:6px}
+body:has(#result:not([hidden])) h1{font-size:clamp(29px,3vw,46px)}
+#result{margin-top:30px;padding-block:32px}
+@media(max-width:720px){header{padding:15px 3%;letter-spacing:0;font-size:16px}header span,nav{gap:4px}header button{font-size:13px;padding:8px 3px;gap:3px}#ranking{padding:8px}#ranking svg{display:none}#board{padding:28px 18px}#result{padding:28px 21px}.moon{top:51px;width:78px}}
+@media(max-width:355px){header svg{display:none}}
+header span{font-size:clamp(16px,1.6vw,22px);letter-spacing:.04em}header span b{font-weight:500;text-wrap:balance}header span svg,nav{flex-shrink:0}
+main{margin-top:clamp(0px,3vh,42px)}
+.orn img{width:clamp(128px,19vh,202px);height:auto;filter:drop-shadow(0 6px 14px #05152666)}
+.orn{gap:8px}h1{margin:0 0 8px;font-size:clamp(38px,4.5vw,70px)}
+body:has(#result:not([hidden])) .orn img{width:100px}
+@media(max-width:940px){header span b{max-width:13em}header{padding-block:15px}}
+@media(max-width:720px){header{gap:6px;padding:14px 4%}header span{font-size:clamp(13px,3.55vw,16px);letter-spacing:0;line-height:1.55}header span svg{display:none}header nav{gap:6px}header nav button{padding-inline:0}header nav button svg{display:none}main{margin-top:6px}.moon{top:85px;width:18vw}.orn img{width:clamp(108px,15svh,142px)}.orn:before,.orn:after{width:32px}h1{font-size:9vw}section{margin-top:26px}.fields{gap:12px}body:has(#result:not([hidden])) .orn img{width:86px}}
+@media(max-width:365px){header{flex-direction:column}header span b{max-width:none}header nav{gap:24px}.moon{top:105px}}
+#divine{position:relative;width:min(340px,calc(100% - 76px));padding:0 12px;min-width:0}
+#divine::before,#divine::after{content:none}
+#divine img{position:absolute;top:50%;transform:translateY(-50%);pointer-events:none;filter:drop-shadow(0 2px 2px #09233626)}
+#divine img:first-child{width:74px;left:-42px}
+#divine img:last-child{width:86px;right:-62px}
+@media(max-width:720px){
+#divine{width:min(300px,calc(100% - 72px));letter-spacing:.09em;padding:0 8px}
+#divine img:first-child{width:56px;left:-32px}
+#divine img:last-child{width:61px;right:-41px}
+}
+header nav button:last-child svg{display:block;flex:none}
+@media(max-width:720px){header{flex-direction:column;gap:7px}header span b{max-width:none;text-align:center}header nav{gap:20px}header nav button:last-child svg{width:17px;height:17px}.moon{top:100px}#help{padding:30px 24px}}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none}
+body::before,#dawn{background-image:url(night.svg);background-color:#0a2036}
+body::before,#dawn,#dawn .ridge{background-position:50% 66%;background-size:cover;background-repeat:no-repeat}
+body>.moon{position:fixed}
+.orn img,#divine img,.sunrise img{object-fit:contain;flex-shrink:0}
+.sunrise{aspect-ratio:16/9}
+.sunrise img{aspect-ratio:16/9}
+/* The board stays in the modal top layer. The landscape only runs while it is open. */
+#dawn{display:none;position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:5;--sun-height:min(25dvh,47vw);--rise-x:28%;--rise-y:23%;--east:7%}
+body:has(#board[open],#gate[open]){overflow:hidden}
+body:has(#board[open],#gate[open]) #dawn{display:block}
+#dawn .sky,#dawn .ridge{position:absolute;inset:0}
+.twilight{background:linear-gradient(#303961,#95648d 37%,#ff9770 60%,#ffe697 77%);animation:lightUp 2.2s ease both}
+.morning{background:linear-gradient(#75bce0,#bce5f3 29%,#ffedcd 50%,#ffc58a 65%,#ffac72 78%);animation:lightUp 2.5s 1.6s ease both}
+#dawn .moon{z-index:0;animation:setMoon 2.15s cubic-bezier(.42,0,.75,.6) both}
+.sunrise{position:absolute;left:var(--rise-x);top:var(--rise-y);height:var(--sun-height);width:auto;transform:translate(-50%,-50%);animation:ascend 3.4s .9s cubic-bezier(.22,.52,.4,1) both}
+.sunrise:before{content:"";position:absolute;inset:-130% -55%;background:radial-gradient(ellipse, #ffffdc 8%,#fff2aeae 24%,#ffeab358 44%,transparent 70%)}
+.sunrise img{position:relative;height:100%;width:auto;display:block}
+.ridge{z-index:2;background-image:url(ridge.svg)}
+.ridge.lit{background-image:url(ridge-day.svg);animation:lightUp 2.8s 1s ease both}
+#board::backdrop{background:transparent}
+#board[open]{position:fixed;inset:37dvh 0 auto;margin:0 auto;width:min(91%,550px);max-height:59dvh;display:flex;flex-direction:column;box-shadow:0 16px 40px #61372b38;animation:showBoard .72s 3.05s ease-out both}
+#board h2{margin-bottom:6px}
+#board #list{min-height:48px;max-height:none}
+#board .primary{background:linear-gradient(115deg,#944631,#ac5a35)}
+@keyframes lightUp{from{opacity:0}to{opacity:1}}
+@keyframes setMoon{
+ 0%{opacity:1}
+ 68%{opacity:.9}
+ 100%{top:80%;right:calc(5% - var(--moon-size)/2);opacity:.6}
+}
+#dawn .moon{--moon-size:clamp(120px,16vw,270px)}
+@media(max-width:720px){#dawn .moon{--moon-size:18vw}}
+
+@keyframes ascend{
+ 0%{top:92%;left:var(--east)}
+ 53%{top:calc(32% + var(--rise-y)*.45);left:calc(var(--rise-x)*.70)}
+ 100%{top:var(--rise-y);left:var(--rise-x)}
+}
+@keyframes showBoard{from{opacity:0;visibility:hidden;transform:translateY(18px)}to{opacity:1;visibility:visible;transform:none}}
+@media(max-width:720px){#board[open]{padding:22px 19px}#board h2{font-size:20px}}
+@media(max-height:530px) and (orientation:landscape){
+#dawn{--rise-x:20%;--rise-y:37%;--sun-height: min(40dvh,28vw)}
+#board[open]{inset:50% 4vw auto auto;translate:0 -50%;width:56vw;max-height:92dvh;padding:18px 20px}
+#board .primary{margin-top:9px;min-height:38px}
+#board h2{font-size:18px;margin:0}}
+@media(orientation:portrait){
+ body::before,#dawn{background-image:url(night-tall.svg)}
+ #dawn .ridge{background-image:url(ridge-tall.svg)}
+ #dawn .ridge.lit{background-image:url(ridge-day-tall.svg)}
+ #dawn{--rise-x:35%;--rise-y:23%;--east:10%;--sun-height:min(24dvh,42vw)}
+ .moon,#dawn .moon{width:18vw;--moon-size:18vw;right:8%;top:13svh}
+ .orn:before,.orn:after{width:5vw}
+ #board[open]{max-height:59dvh}
+}
+@media(max-width:720px) and (orientation:portrait){
+ body{padding-bottom:48px}
+ header{padding-block:12px 6px}
+ main{margin-top:0;width:min(89%,470px)}
+ .orn img{width:clamp(86px,14svh,134px)}
+ .intro{font-size:clamp(13px,3.7vw,16px)}
+ #entry section{padding:26px 22px 23px}
+ .fields{gap:10px}
+ .fields label{margin-bottom:4px}
+ #divine{margin-top:20px}
+ #board[open]{width:min(89%,490px)}
+}
+@media(max-width:720px) and (orientation:portrait) and (max-height:790px){
+ .fields>div{display:grid;align-items:center;grid-template-columns:4.6em minmax(0,1fr);gap:6px}
+ .fields label{font-size:15px;gap:4px;letter-spacing:0;margin:0}
+ .fields label svg{width:20px}
+ .fields select{padding-left:8px;padding-right:23px;height:45px}
+ .select:after{right:12px;top:15px}
+ .moon,#dawn .moon{top:15svh}
+}
+@media(max-width:360px) and (orientation:portrait){
+ .fields label svg{display:none}
+ .fields>div{grid-template-columns:3em minmax(0,1fr)}
+}
+@media(min-width:1050px) and (min-height:531px) and (orientation:landscape){
+ #dawn{--rise-x:21%;--rise-y:34%;--sun-height:min(28dvh,25vw)}
+ #board[open]{inset:24dvh 0 auto 25vw;max-height:71dvh}
+}
+#board[open].departing{opacity:0;visibility:hidden;pointer-events:none;animation:none}
+body:has(#board.departing) #dawn{animation:revealNight .55s 3.65s ease both}
+body:has(#board.departing,#gate.departing) #dawn .morning{animation:dusk 1.95s ease-in-out both}
+body:has(#board.departing,#gate.departing) #dawn .twilight{animation:dusk 2.25s 1.47s ease-in-out both}
+body:has(#board.departing,#gate.departing) #dawn .lit{animation:dusk 2.7s .55s ease both}
+body:has(#board.departing,#gate.departing) #dawn .sunrise{animation:sunset 2.65s linear both}
+body:has(#board.departing,#gate.departing) #dawn .moon{animation:moonrise 2.65s 1s linear both}
+@keyframes dusk{from{opacity:1}to{opacity:0}}
+@keyframes revealNight{from{opacity:1}to{opacity:0}}
+@keyframes sunset{
+ 0%{left:var(--rise-x);top:var(--rise-y)}
+ 18%{left:calc(26% + var(--rise-x)*.48);top:calc(10% + var(--sun-height)*.33)}
+ 34%{left:51%;top:calc(4% + var(--sun-height)*.5)}
+ 48%{left:65%;top:calc(7% + var(--sun-height)*.5)}
+ 62%{left:77%;top:calc(17% + var(--sun-height)*.5)}
+ 75%{left:86%;top:47%}
+ 87%{left:92%;top:68%}
+ 100%{left:96%;top:101%}
+}
+@keyframes moonrise{
+ 0%{right:calc(96% - var(--moon-size)/2);top:94%}
+ 14%{right:calc(91% - var(--moon-size)/2);top:calc(64% - var(--moon-size)/2)}
+ 27%{right:calc(84% - var(--moon-size)/2);top:calc(43% - var(--moon-size)/2)}
+ 40%{right:calc(75% - var(--moon-size)/2);top:calc(27% - var(--moon-size)/2)}
+ 53%{right:calc(63% - var(--moon-size)/2);top:7%}
+ 66%{right:calc(50% - var(--moon-size)/2);top:3%}
+ 80%{right:calc(35% - var(--moon-size)/2);top:5%}
+ 100%{opacity:1}
+}
+@media(prefers-reduced-motion:reduce){#dawn *,#board[open]{animation:none!important}#dawn .moon{display:none}}
+#celebrate{display:none}
+main.top100 #reader{display:none}
+main.top100 .orn{padding-top:18px}
+main.top100 #celebrate{display:block;width:clamp(110px,16svh,152px);height:auto;transform-origin:center bottom;animation:happyHop 1.62s infinite}
+@keyframes happyHop{
+ 0%,40%,76%,100%{transform:translateY(0) rotate(0);animation-timing-function:ease-out}
+ 20%{transform:translateY(-19px) rotate(-5deg);animation-timing-function:ease-in}
+ 58%{transform:translateY(-14px) rotate(5deg);animation-timing-function:ease-in}
+}
+@media(prefers-reduced-motion:reduce){main.top100 #celebrate{animation:none}}
+.trail,main:is(.ladybug,.bird,.mantis) #reader,main:is(.ladybug,.bird,.mantis) .orn::before,main:is(.ladybug,.bird,.mantis) .orn::after{display:none}
+main:is(.ladybug,.bird,.mantis) .trail{display:flex;align-items:center;position:relative;width:min(100%,610px);height:clamp(86px,12svh,118px);--bug:clamp(84px,22vw,114px)}
+.walker{position:absolute;left:0;width:var(--bug);animation:crossTrail 6.4s linear infinite}
+main:is(.ladybug,.bird,.mantis) .walker img{display:block;width:100%;height:auto;transform-origin:50% 85%;animation:littleSteps .48s infinite}
+@keyframes crossTrail{
+ 0%{left:calc(100% - var(--bug));opacity:0}
+ 5%,90%{opacity:1}
+ 97%,100%{left:0;opacity:0}
+}
+@keyframes littleSteps{
+ 0%,100%{transform:rotate(-4deg)}
+ 24%{transform:translateY(-4px) rotate(1deg)}
+ 50%{transform:rotate(4deg)}
+ 75%{transform:translateY(-4px) rotate(-1deg)}
+}
+@media(max-width:720px){.walker{animation-duration:4.6s}}
+@media(prefers-reduced-motion:reduce){
+ main:is(.ladybug,.bird,.mantis) .walker,main:is(.ladybug,.bird,.mantis) .walker img{animation:none}
+ .walker{left:calc(50% - var(--bug)/2)}
+}
+#popSign,main.popResult #reader{display:none}
+main.popResult .orn{overflow:hidden;padding:20px 0 5px}
+main.popResult #popSign{display:block;width:clamp(106px,16svh,148px);height:auto;animation:popUp .58s 1 both}
+@keyframes popUp{
+ 0%{transform:translateY(115%);animation-timing-function:ease-out}
+ 68%{transform:translateY(-16px);animation-timing-function:ease-in}
+ 100%{transform:translateY(0)}
+}
+@media(prefers-reduced-motion:reduce){main.popResult #popSign{animation:none}}
+main:not(.mantis) #mantisArt,main:not(.ladybug) #bugArt,main:not(.bird) #birdArt{display:none}
+main.mantis .trail{height:clamp(104px,15svh,135px);--bug:clamp(112px,30vw,144px)}
+main.mantis #mantisArt{width:100%;height:auto}
+main.bird .trail{height:clamp(100px,14svh,128px);--bug:clamp(100px,27vw,126px)}
+main.bird #birdArt{width:100%;height:auto}
+#birdSnow{position:fixed;inset:0;width:100%;height:100%;z-index:3;pointer-events:none}
+body.previewing{padding-bottom:calc(205px + env(safe-area-inset-bottom))}
+.previewing #board .tools button,.previewing #register,.previewing #again,.previewing header nav{display:none}
+.previewing header{justify-content:center;padding:12px}
+#previewBar{position:fixed;bottom:0;left:0;right:0;background:#091c32f7;border-top:1px solid #cead7394;z-index:4;padding:10px 10px calc(10px + env(safe-area-inset-bottom));font:14px sans-serif;max-height:43dvh;overflow:auto}
+#ranges{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;max-width:850px;margin:auto}
+#ranges button{flex-direction:column;gap:3px;border-radius:8px;background:#203b51;padding:8px 0}
+#ranges button[aria-pressed=true]{background:#ffe0a2;color:#112c42}
+#ranges small{font-size:13px}
+#rankTest{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:9px}
+#rankTest label{font:14px sans-serif;margin:0;letter-spacing:0}
+#rankTest input{width:74px;padding:7px}
+#rankTest button,#rankTest a{padding:9px;color:#ffedc9;border:1px solid #a58d68;border-radius:6px;text-decoration:none}
+@media(max-width:720px){#ranges{grid-template-columns:repeat(3,1fr)}#rankTest{gap:5px}#rankTest button,#rankTest a{padding:9px 6px}#rankTest input{width:59px}.previewing #result{margin-top:20px;padding:20px}.previewing article p{margin-bottom:0}}
+#gate::backdrop{background:transparent}
+#gate[open]{position:fixed;inset:auto 0 9dvh;margin:auto;width:min(90%,430px);max-height:80dvh;padding:30px 26px 23px;box-shadow:0 15px 50px #081b3855}
+#gate h2{font-size:clamp(19px,5vw,24px);margin:6px 0 12px;letter-spacing:.04em}
+#gate .waitLabel{font-size:14px;color:#92652a;letter-spacing:.12em}
+#gate p{text-align:center;margin:0 0 14px;font-size:15px;line-height:1.65}
+#gate .closeGate{position:absolute;right:13px;top:12px;font:26px sans-serif;width:38px;height:38px;color:#375369}
+.skyChoice{display:flex;gap:8px;justify-content:center}
+.skyChoice button{width:42%;height:47px;border:1px solid #c6b99d;border-radius:30px;font-weight:bold;gap:7px}
+.skyChoice svg{height:21px;width:21px}
+#dayChoice[aria-pressed=true]{background:#ffe4aa;border-color:#e1ae57;color:#743e1b}
+#nightChoice[aria-pressed=true]{background:#123651;border-color:#123651;color:#fff0bd}
+#gate details{border-top:1px solid #dbcbab;margin:20px 0 0;padding-top:12px}
+#gate summary{cursor:pointer;color:#496071;font:14px sans-serif;padding:5px}
+#unlock{margin:12px auto 0}
+#gate #unlockButton{margin:9px auto 0}
+#gate.changing{opacity:0;pointer-events:none}
+#gate:not(.changing)[open]{animation:waitIn .35s ease-out}
+@keyframes waitIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+body:has(#gate.night[open]) #dawn :is(.sky,.lit,.sunrise){display:none}
+body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
+#board[open].alreadyDay{animation:none}
+@media(min-width:1050px) and (orientation:landscape){#gate[open]{inset:0 0 0 23vw;margin:auto}}
+@media(max-height:530px) and (orientation:landscape){#gate[open]{inset:0 4vw 0 auto;margin:auto;width:55%;max-height:94dvh;padding:18px 25px}#gate details{margin-top:10px;padding-top:6px}}
+@media(prefers-reduced-motion:reduce){#gate[open]{animation:none!important}}
+
+[hidden]{display:none!important}
+#manage{max-height:90dvh;overflow:auto;padding:28px 24px}
+#manage label{display:block;text-align:left;font: bold 15px sans-serif;margin:18px 0 6px}
+#manage select,#manage input{min-width:0;max-width:100%;height:46px;padding:8px}
+#manage .accept{display:flex;align-items:center;gap:8px}
+#manage #accept{width:20px;height:20px;accent-color:#155060}
+#manage .primary{margin:16px auto 0;min-height:46px}
+#manage .plain{margin:8px auto 0;font-size:15px}
+#summary{font:14px/1.7 sans-serif;background:#f3ecd9;padding:10px;border-radius:10px}
+#board .tools{gap:3px}#board .tools button{padding:8px 5px;font-size:14px}
+#save:disabled{opacity:.55}
+</style>
+<header><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="#f8d99b"/><path d="M7 7L33 33M7 33L33 7"/></svg><b>beniwakareが勝手に決める<wbr>2027年あなたの運勢</b></span><nav><button id="ranking"><svg viewBox="0 0 24 24"><path d="M3 7l5 4 4-7 4 7 5-4-2 10H5ZM5 20h14"/></svg>ランキング</button><button onclick="help.showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2"/></svg>このサイトについて</button></nav></header>
+<svg class="moon" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#ffdb89" stop-opacity=".33"/><stop offset="1" stop-color="#ffdb89" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#edbd6a"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#glow)"/><path fill="url(#gold)" d="M122 48A72 72 0 1 0 192 139A64 64 0 0 1 122 48"/><path fill="#ffe1a2" d="M161 55Q162 83 182 84Q162 85 161 113Q160 85 140 84Q160 83 161 55M199 99l3 11 8 2-8 2-3 11-3-11-8-2 8-2Z"/></svg>
+<main><div class="orn"><div class="trail"><div class="walker"><img id="mantisArt" src="mantis.png" alt="てくてく歩くカマキリ"><img id="birdArt" src="bird.webp" alt="てくてく歩く鳥"><img id="bugArt" src="ladybug.webp" alt="てくてく歩くてんとうむし"></div></div><img id="popSign" width="1000" height="1000" src="pop.webp" alt="じゃかいよ"><img id="celebrate" width="1000" height="1000" src="wow.webp" alt="すごい！ 100位以内おめでとう！"><img id="reader" width="996" height="992" src="beniwakare.webp" alt="水晶玉に手をかざす占い師beniwakare"></div><h1><b>2027</b>年の運勢</h1>
+<div id="entry"><p class="intro">星座・干支・血液型を選んでください。</p>
+<section><form id="form"><div class="fields">
+<div><label for="sign"><svg viewBox="0 0 30 30"><path d="M5 21L11 7L23 12L25 24L5 21L23 12"/><g fill="#fffcf3"><circle cx="5" cy="21" r="3"/><circle cx="11" cy="7" r="2.5"/><circle cx="23" cy="12" r="3"/><circle cx="25" cy="24" r="2"/></g></svg>星座</label><div class="select"><select id="sign" required><option value="">星座を選択</option></select></div></div>
+<div><label for="eto"><svg viewBox="0 0 30 30"><circle cx="15" cy="15" r="12"/><circle cx="15" cy="15" r="8" stroke-dasharray="1 3.19"/><path d="M15 9L17 13L21 15L17 17L15 21L13 17L9 15L13 13Z"/></svg>干支</label><div class="select"><select id="eto" required><option value="">干支を選択</option></select></div></div>
+<div><label for="blood"><svg viewBox="0 0 30 30"><path d="M15 2C13 8 6 13 6 18a9 9 0 0 0 18 0C24 13 17 8 15 2ZM10 18q0 4 4 5"/></svg>血液型</label><div class="select"><select id="blood" required><option value="">血液型を選択</option></select></div></div>
+</div><button class="primary" id="divine"><img src="left.webp" alt="">運勢を占う<img src="rabbit.webp" alt=""></button></form></section></div>
+<section hidden id="result" tabindex="-1"><h2 id="combo"></h2><div id="items"></div><form id="register"><label for="nickname">ランキングに載せる名前</label><input id="nickname" placeholder="ニックネームを入力" maxlength="24" autocomplete="off" required pattern=".*\S.*"><small id="regInfo">現在は非公開です。公開時には名前と順位が表示されます。</small><button id="save" class="primary">結果を登録する</button><div role="alert" id="notice"></div></form><button class="plain" id="again">もう一度占う</button></section></main><canvas hidden id="birdSnow" aria-hidden="true"></canvas>
+<dialog id="previewGate" aria-labelledby="previewTitle">
+<h2 id="previewTitle">演出の確認</h2>
+<form id="previewLogin">
+<label for="previewKey">管理者用パスキー</label>
+<input id="previewKey" type="password" autocomplete="off" required autofocus>
+<div id="previewError" role="alert"></div>
+<button class="primary">確認画面を開く</button>
+<button type="button" class="plain" onclick="location.replace('./')">占いに戻る</button>
+</form></dialog>
+<aside hidden id="previewBar" aria-label="演出の確認">
+<div id="ranges">
+<button data-rank="1">1〜100位<small>ジャンプ</small></button>
+<button data-rank="101">101〜200位<small>てんとうむし</small></button>
+<button data-rank="201">201〜300位<small>飛び出す</small></button>
+<button data-rank="301">301〜400位<small>カマキリ</small></button>
+<button data-rank="401">401〜500位<small>歩く鳥</small></button>
+<button data-rank="501">501〜576位<small>鳥の雪</small></button>
+</div>
+<form id="rankTest"><label for="rankNumber">順位</label><input type="number" min="1" max="576" inputmode="numeric" required id="rankNumber"><button>再生</button><button type="button" id="skyTest">夜明け・日没</button><a href="./">終了</a></form>
+</aside>
+<dialog id="gate" aria-labelledby="gateTitle">
+<button class="closeGate" aria-label="閉じる" autofocus>×</button>
+<div class="waitLabel">✦ みんなのランキング ✦</div>
+<h2 id="gateTitle">公開をお待ちください…</h2>
+<p>いまはまだ非公開です。<br>待っている間に、空を変えてみませんか？</p>
+<div class="skyChoice" role="group" aria-label="空を選ぶ">
+<button id="dayChoice" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2M4 20l2-2M18 6l2-2"/></svg>昼</button>
+<button id="nightChoice" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 11A8 8 0 0 1 12 2Z"/><path d="M18 3v6m-3-3h6"/></svg>夜</button>
+</div>
+<details id="adminLogin"><summary>管理者はこちら</summary><form id="unlock">
+<label for="passkey" style="font-size:16px">管理者用パスキー</label>
+<input type="password" id="passkey" autocomplete="off" required placeholder="パスキーを入力">
+<div id="gateError" role="alert"></div>
+<button class="plain" id="unlockButton">ランキングを見る</button>
+</form></details></dialog>
+<div id="dawn" aria-hidden="true"><div class="sky twilight"></div><div class="sky morning"></div>
+<div class="sunrise"><img src="sun.webp" alt=""></div>
+<div class="ridge"></div><div class="ridge lit"></div></div>
+<dialog id="board" aria-labelledby="boardtitle"><h2 id="boardtitle">みんなのランキング</h2>
+<div class="tools"><small>2027年の運勢</small><button id="adminBtn">管理者</button><button onclick="loadBoard()">更新</button></div>
+<div id="list" aria-live="polite"></div>
+<form method="dialog"><button class="primary">閉じる</button></form></dialog>
+<dialog id="manage" aria-labelledby="manageTitle">
+<h2 id="manageTitle">ランキング管理</h2>
+<form id="adminAuth">
+<label for="adminKey">管理者用パスキー</label>
+<input id="adminKey" type="password" required autocomplete="off">
+<button class="primary">ログイン</button></form>
+<form id="settings" hidden>
+<div id="summary"></div>
+<label for="mode">ランキングの公開</label>
+<select id="mode"><option value="private">非公開</option><option value="public">今すぐ公開</option><option value="timer">予約公開</option></select>
+<div id="when"><label for="at">公開日時（日本時間）</label><input type="datetime-local" id="at" required></div>
+<label class="accept"><input id="accept" type="checkbox"> 結果の登録を受け付ける</label>
+<button class="primary">設定を保存</button>
+<button type="button" id="csv" class="plain">ランキングをCSVで保存</button>
+</form>
+<div role="alert" id="adminMsg"></div>
+<button class="plain" onclick="el('manage').close()">一覧に戻る</button></dialog>
+<dialog id="remove" aria-labelledby="deleteTitle"><h2 id="deleteTitle">登録を削除</h2><p id="target"></p>
+<form id="deleteForm"><label for="key">削除キー</label><input type="password" id="key" required autocomplete="off" autofocus placeholder="削除キーを入力"><div role="alert" id="deleteError"></div>
+<button class="primary danger">削除する</button><button type="button" class="plain" onclick="el('remove').close()">キャンセル</button></form></dialog>
+<dialog id="help" aria-labelledby="aboutTitle"><h2 id="aboutTitle">このサイトについて</h2><p>このサイトには星座x干支x血液型で、あなたの2027年の運勢をbeniwakareが勝手に占うものです。信憑性は全くありませんし、高いから良い、低いから悪いということは一切ありません。</p><p>beniwakareは、あなたの2027年を応援しています。</p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
+<script src="fortune-2027.js?v=4"></script><script>
+const el=id=>document.getElementById(id);
+const signs='牡羊座 牡牛座 双子座 蟹座 獅子座 乙女座 天秤座 蠍座 射手座 山羊座 水瓶座 魚座'.split(' ');
+const animals=Array.from('子丑寅卯辰巳午未申酉戌亥');
+function fill(id,values,kana){values.forEach((v,i)=>el(id).add(new Option(kana?v+'（'+kana.split(' ')[i]+'）':v,v)))}
+fill('sign',signs,'おひつじ おうし ふたご かに しし おとめ てんびん さそり いて やぎ みずがめ うお');
+fill('eto',animals,'ねずみ うし とら うさぎ たつ へび うま ひつじ さる とり いぬ いのしし');
+fill('blood',['A型','B型','O型','AB型']);
+const snow=el('birdSnow'),motion=matchMedia('(prefers-reduced-motion: reduce)');
+let frame=0,flakes=[],sprite=null,prevTime=0;
+function stopSnow(){
+ cancelAnimationFrame(frame);frame=0;prevTime=0;flakes=[];snow.hidden=true;
+}
+function startSnow(){
+ stopSnow();
+ if(!document.querySelector('main').classList.contains('snowing')||document.hidden)return;
+ const bird=el('birdArt');
+ if(!bird.complete){bird.addEventListener('load',startSnow,{once:true});return}
+ if(!bird.naturalWidth)return;
+ if(!sprite){
+ sprite=document.createElement('canvas');sprite.width=sprite.height=144;
+ const brush=sprite.getContext('2d');brush.imageSmoothingQuality='high';brush.drawImage(bird,0,0,144,144);
+ }
+ snow.hidden=false;
+ const w=snow.clientWidth,h=snow.clientHeight,ratio=Math.min(devicePixelRatio||1,2);
+ snow.width=Math.round(w*ratio);snow.height=Math.round(h*ratio);
+ const ctx=snow.getContext('2d');ctx.scale(ratio,ratio);
+ const count=Math.min(125,Math.max(24,Math.round(w*h/(w<600?11000:16500))));
+ for(let i=0;i<count;i++){
+ const z=Math.random();
+ flakes.push({x:(i+Math.random())*w/count,y:Math.random()*(h+110)-70,
+ size:(w<600?22:26)+z*(w<600?29:43),speed:24+z*30,alpha:.46+z*.5,
+ phase:Math.random()*6.28,frequency:.65+.6*Math.random(),swing:10+Math.random()*22})
+ }
+ function paint(now){
+ if(prevTime&&now-prevTime<30){frame=requestAnimationFrame(paint);return}
+ const dt=prevTime?Math.min(.1,(now-prevTime)/1000):0;prevTime=now;
+ ctx.clearRect(0,0,w,h);
+ const box=el('result').getBoundingClientRect();
+ for(const f of flakes){
+ f.y+=dt*f.speed;
+ if(f.y>h+f.size){f.y=-f.size;f.x=Math.random()*w}
+ const t=now*.001*f.frequency+f.phase,x=f.x+Math.sin(t)*f.swing;
+ const overlap=Math.min(x-box.left,box.right-x,f.y-box.top,box.bottom-f.y);
+ const fade=Math.max(0,Math.min(1,(overlap+f.size*.45)/f.size));
+ ctx.save();ctx.globalAlpha=f.alpha*(1-.85*fade);
+ ctx.translate(x,f.y);ctx.rotate(.32*Math.sin(t*1.35));
+ ctx.drawImage(sprite,-f.size/2,-f.size/2,f.size,f.size);ctx.restore()
+ }
+ if(!motion.matches)frame=requestAnimationFrame(paint)
+ }
+ paint(performance.now())
+}
+new ResizeObserver(()=>{if(!snow.hidden)startSnow()}).observe(snow);
+document.addEventListener('visibilitychange',startSnow);
+motion.addEventListener('change',startSnow);
+
+function showResult(active,rank=0){document.querySelector('main').classList.toggle('snowing',active&&rank>=501&&rank<=576);document.querySelector('main').classList.toggle('top100',active&&rank>=1&&rank<=100);document.querySelector('main').classList.toggle('ladybug',active&&rank>=101&&rank<=200);document.querySelector('main').classList.toggle('popResult',active&&rank>=201&&rank<=300);document.querySelector('main').classList.toggle('bird',active&&rank>=401&&rank<=500);document.querySelector('main').classList.toggle('mantis',active&&rank>=301&&rank<=400);el('entry').hidden=active;el('result').hidden=!active;el(active?'result':'sign').focus({preventScroll:true});window.scrollTo(0,0);startSnow()}
+el('form').onsubmit=e=>{
+ e.preventDefault();
+ const values=['sign','eto','blood'].map(id=>el(id).value);
+ const [rank,message]=fortunes[values.join('')],items=el('items');
+ el('combo').textContent=values.join(' × ');
+ items.replaceChildren();
+ const a=document.createElement('article');
+ a.innerHTML='<strong></strong> <small>／ 576通り中</small><h3>✦ 今年の一言 ✦</h3><p></p>';
+ a.querySelector('strong').textContent=rank+'位';a.querySelector('p').textContent=message;items.append(a);
+ selected=values.join('');el('notice').textContent='';showResult(true,rank);if(!document.body.classList.contains('previewing'))statusCheck().catch(err=>el('notice').textContent=err.message)
+};
+el('again').onclick=()=>showResult(false);
+let selected='',targetId,revision=0;
+async function api(method='GET',body){
+ const resp=await fetch('https://beniwakare-uranai-api.dradio.workers.dev',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(method==='DELETE'?{...body,action:'delete'}:body??{action:'public'})});
+ const data=await resp.json().catch(()=>null);
+ if(!resp.ok||!data)throw Error(data?.error||'接続できませんでした。もう一度お試しください。');
+ return data
+}
+function part(tag,text){const n=document.createElement(tag);n.textContent=text;return n}
+el('dawn').insertAdjacentHTML('beforeend',document.querySelector('svg.moon').outerHTML.replaceAll('glow','dawnGlow').replaceAll('gold','dawnGold'));
+let boardKey='';
+const gate=el('gate'),board=el('board');
+let publicRanking=document.documentElement.dataset.ranking==='public';
+let skyTimer;
+function setSkyButtons(day){
+ el('dayChoice').setAttribute('aria-pressed',String(day));
+ el('nightChoice').setAttribute('aria-pressed',String(!day));
+}
+function changeSky(day,leave=false){
+ if(gate.classList.contains('changing'))return;
+ if(day===gate.classList.contains('day')){if(leave)gate.close();return}
+ el('adminLogin').open=false;
+ el('passkey').value='';
+ el('gateError').textContent='';
+ setSkyButtons(day);
+ gate.className=(day?'day':'departing')+' changing';
+ gate.inert=true;
+ skyTimer=setTimeout(()=>{
+ gate.inert=false;
+ gate.className=day?'day':'night';
+ if(leave)gate.close();
+ else el(day?'nightChoice':'dayChoice').focus({preventScroll:true});
+ },motion.matches?0:day?4300:3700);
+}
+el('dayChoice').onclick=()=>changeSky(true);
+el('nightChoice').onclick=()=>changeSky(false);
+gate.querySelector('.closeGate').onclick=()=>changeSky(false,true);
+gate.oncancel=e=>{e.preventDefault();if(gate.inert)gate.close();else changeSky(false,true)};
+el('ranking').onclick=async()=>{
+ el('ranking').disabled=true;
+ try{await statusCheck()}catch(err){alert(err.message);return}finally{el('ranking').disabled=false}
+ if(document.querySelector('dialog[open]'))return;
+ openRanking()
+};
+function openRanking(){
+ if(publicRanking){
+ board.showModal();
+ loadBoard();
+ return;
+ }
+ showGate();
+}
+function showGate(){
+ el('gateError').textContent='';
+ el('passkey').value='';
+ el('adminLogin').open=false;
+ gate.className='night';
+ setSkyButtons(false);
+ gate.showModal();
+};
+gate.onclose=()=>{clearTimeout(skyTimer);gate.inert=false;gate.className='';el('passkey').value='';revision++};
+el('unlock').onsubmit=async e=>{
+ e.preventDefault();
+ const key=el('passkey').value.trim(),version=++revision;
+ el('gateError').textContent='';
+ el('unlockButton').disabled=true;
+ try{
+ const rows=await api('POST',{action:'list',key});
+ if(!gate.open||gate.inert||version!==revision)return;
+ boardKey=key;
+ board.classList.toggle("alreadyDay",gate.classList.contains("day"));
+ gate.close();
+ adminData(rows);
+ board.showModal();
+ }catch(err){
+ if(gate.open&&version===revision){el('gateError').textContent=err.message;el('passkey').select()}
+ }finally{el('unlockButton').disabled=false}
+};
+function clearBoard(){
+ revision++;boardKey='';targetId=null;adminRows=[];el('summary').textContent='';el('adminKey').value='';
+ el('list').replaceChildren();el('target').textContent='';
+}
+let returnTimer;
+function exitRanking(event){
+ event.preventDefault();
+ if(board.classList.contains('departing'))return;
+ clearBoard();
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){board.close();return}
+ board.classList.add('departing');
+ returnTimer=setTimeout(finishReturn,4400);
+}
+function finishReturn(){
+ if(!board.classList.contains('departing'))return;
+ clearTimeout(returnTimer);
+ board.classList.remove('departing','alreadyDay');
+ if(board.open)board.close();
+}
+board.querySelector('form').addEventListener('submit',exitRanking);
+board.addEventListener('cancel',exitRanking);
+el('dawn').addEventListener('animationend',e=>{
+ if(e.animationName==='revealNight')finishReturn()
+});
+board.onclose=()=>{clearTimeout(returnTimer);board.classList.remove('departing','alreadyDay');clearBoard()};
+
+window.addEventListener('pagehide',()=>{
+ finishReturn();
+ for(const d of [manage,el('remove'),board,gate])if(d.open)d.close();
+ el('passkey').value='';el('key').value='';clearBoard();
+});
+async function loadBoard(){
+ if(!board.open||(!publicRanking&&!boardKey)||board.classList.contains('departing'))return;
+ const version=++revision;
+ el('list').textContent='読み込み中…';
+ try{
+ const rows=boardKey?await api('POST',{action:'list',key:boardKey}):await api();
+ if(version===revision&&board.open){if(boardKey)adminData(rows);else renderBoard(rows)}
+ }catch{if(version===revision)el('list').textContent='一覧を取得できませんでした。「更新」を押してください。'}
+}
+function renderBoard(rows){
+ const list=el('list');
+ list.textContent=rows.length?'':'まだ登録はありません。';
+
+ for(const r of rows){
+ const row=document.createElement('div'),del=part('button','削除');
+ row.className='row';
+ del.setAttribute('aria-label',r.name+'の登録を削除');
+ del.onclick=()=>{
+ targetId=r.id;
+ el('target').textContent=r.rank+'位の「'+r.name+'」を削除しますか？';
+ el('deleteError').textContent='';el('remove').showModal();
+ };
+ row.append(part('b',r.rank+'位'),part('span',r.name),del);
+
+ del.hidden=!boardKey;list.append(row)
+ }
+}
+el('register').onsubmit=async e=>{
+ e.preventDefault();if(document.body.classList.contains('previewing'))return;const button=e.submitter||el('save');button.disabled=true;
+ const status=el('notice');status.textContent='';
+ try{
+ await api('POST',{name:el('nickname').value,combo:selected});
+ status.textContent='ランキングに登録しました。';
+ }catch(err){status.textContent=err.message}
+ finally{button.disabled=false;statusCheck().catch(()=>{})}
+};
+el('remove').onclose=()=>{el('key').value=''};
+el('deleteForm').onsubmit=async e=>{
+ e.preventDefault();const button=el('deleteForm').querySelector('button');button.disabled=true;
+ try{await api('DELETE',{id:targetId,key:el('key').value.trim()});el('remove').close();el('notice').textContent='';loadBoard()}
+ catch(err){el('deleteError').textContent=err.message;el('key').select()}
+ finally{button.disabled=false}
+};
+let adminRows=[];
+const manage=el('manage');
+function setStatus(s){
+ publicRanking=s.public;
+ el('save').disabled=!s.accepting;
+ el('nickname').disabled=!s.accepting;
+ el('regInfo').textContent=!s.accepting?'現在、登録受付を停止しています。':s.public?'登録すると名前と順位がランキングに表示されます。':'現在は非公開です。公開時には名前と順位が表示されます。';
+}
+async function statusCheck(){
+ const s=await api('POST',{action:'status'});
+ setStatus(s);
+ return s;
+}
+function modeChange(){
+ el('when').hidden=el('at').disabled=el('mode').value!=='timer';
+}
+el('mode').onchange=modeChange;
+function populate(s){
+ setStatus(s);
+ el('summary').textContent=(s.public?'公開中':s.mode==='timer'?'予約中 ・ '+s.at_jst.replace('T',' ')+' 公開':'非公開')+' ／ 登録 '+adminRows.length+'件';
+ el('mode').value=s.public?'public':s.mode;
+ el('at').value=s.at_jst;
+ el('accept').checked=s.accepting;
+ modeChange();
+}
+function adminData(data){
+ adminRows=data.rows;
+ populate(data.settings);
+ renderBoard(adminRows);
+}
+function adminPanel(){
+ el('adminAuth').hidden=!!boardKey;
+ el('settings').hidden=!boardKey;
+ el('adminMsg').textContent='';
+}
+el('adminBtn').onclick=async()=>{
+ adminPanel();manage.showModal();
+ if(boardKey){
+ const key=boardKey;
+ try{const data=await api('POST',{action:'list',key});if(key===boardKey&&manage.open)adminData(data)}
+ catch(e){el('adminMsg').textContent=e.message}
+ }
+};
+manage.onclose=()=>{el('adminKey').value=''};
+el('adminAuth').onsubmit=async e=>{
+ e.preventDefault();
+ const key=el('adminKey').value.trim();
+ try{
+ const data=await api('POST',{action:'list',key});
+ if(!manage.open||!board.open)return;
+ boardKey=key;revision++;el('adminKey').value='';adminData(data);adminPanel();
+ }catch(err){el('adminMsg').textContent=err.message}
+};
+el('settings').onsubmit=async e=>{
+ e.preventDefault();
+ const mode=el('mode').value,key=boardKey;
+ if(!confirm(({public:'名前と順位を今すぐ公開します。',private:'非公開にして公開予約を解除します。',timer:el('at').value.replace('T',' ')+'（日本時間）まで非公開にします。'})[mode]+'\n登録受付を'+(el('accept').checked?'開始・継続':'停止')+'します。よろしいですか？'))return;
+ const b=el('settings').querySelector('.primary');b.disabled=true;
+ try{
+ const s=await api('POST',{action:'save',mode,key,at_jst:el('at').value,accepting:el('accept').checked});
+ if(boardKey===key){populate(s);el('adminMsg').textContent='設定を保存しました。'}
+ }catch(err){el('adminMsg').textContent=err.message}
+ finally{b.disabled=false}
+};
+el('csv').onclick=async()=>{
+ const key=boardKey;if(!key)return;
+ try{
+ const data=await api('POST',{action:'list',key});
+ if(key!==boardKey||!manage.open)return;
+ const lines=data.rows.map(r=>r.rank+',"'+(/^[\s]*[=+@＝＋＠－-]/u.test(r.name)?"'":"")+r.name.replaceAll('"','""')+'"');
+ const a=part('a','');a.href=URL.createObjectURL(new Blob(['\uFEFF順位,名前\r\n'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'}));a.download='ranking-2027.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ }catch(err){el('adminMsg').textContent=err.message}
+};
+async function syncView(){
+ if(document.hidden||boardKey||manage.open||document.body.classList.contains('previewing'))return;
+ try{
+ const s=await statusCheck();
+ if(boardKey||manage.open)return;
+ if(gate.open&&!gate.inert&&!el('adminLogin').open&&s.public){
+ board.classList.toggle('alreadyDay',gate.classList.contains('day'));
+ gate.close();board.showModal();
+ }else if(board.open&&!s.public&&!board.classList.contains('departing')){
+ board.close();showGate();
+ }
+ }catch{}
+}
+gate.addEventListener('close',()=>{if(board.open&&!boardKey&&!board.classList.contains('departing'))loadBoard()});
+setInterval(()=>{if(gate.open||board.open)syncView()},15000);
+document.addEventListener('visibilitychange',syncView);
+
+if(new URLSearchParams(location.search).get('preview')==='1'){
+ const login=el('previewGate'),number=el('rankNumber');
+ const slots=Object.entries(fortunes).sort((a,b)=>a[1][0]-b[1][0]);
+ const ranges=[...el('ranges').querySelectorAll('button')];
+ login.oncancel=()=>location.replace('./');
+ login.showModal();
+ function play(n){
+ const [combo]=slots[n-1];
+ const [,sign,eto,blood]=combo.match(/^(.+座)(.)(.+型)$/u);
+ el('sign').value=sign;el('eto').value=eto;el('blood').value=blood;
+ number.value=n;
+ ranges.forEach(b=>b.setAttribute('aria-pressed',String(n>=+b.dataset.rank&&n<+b.dataset.rank+100)));
+ showResult(false);
+ void document.querySelector('main').offsetWidth;
+ el('form').requestSubmit();
+ }
+ el('previewLogin').onsubmit=async e=>{
+ e.preventDefault();const button=e.submitter;button.disabled=true;
+ try{
+ await api('POST',{action:'preview',key:el('previewKey').value.trim()});
+ el('previewKey').value='';login.close();
+ document.body.classList.add('previewing');
+ el('previewBar').hidden=false;
+ ranges.forEach(b=>b.onclick=()=>play(+b.dataset.rank));
+ el('rankTest').onsubmit=event=>{event.preventDefault();number.blur();play(Number(number.value))};
+ el('skyTest').onclick=()=>{
+ el('list').textContent='演出確認中（登録データは表示されません）';
+ board.showModal()
+ };
+ play(301);
+ }catch(err){el('previewError').textContent=err.message;el('previewKey').select()}
+ finally{button.disabled=false}
+ };
+}
+</script></html>
