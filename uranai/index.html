@@ -286,6 +286,31 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 #summary{font:14px/1.7 sans-serif;background:#f3ecd9;padding:10px;border-radius:10px}
 #board .tools{gap:3px}#board .tools button{padding:8px 5px;font-size:14px}
 #save:disabled{opacity:.55}
+#nameSearch{height:48px;padding:12px 14px;font-size:16px;border-color:#b7b09e;background:#fff}
+.row{min-height:48px}
+.row b{white-space:nowrap}
+.row span{line-height:1.35}
+@media(max-width:640px){
+#board[open]{inset:auto 0 0;top:auto;right:0;bottom:0;left:0;translate:none;margin:0 auto;width:100%;height:92dvh;max-height:94dvh;padding:16px 16px calc(14px + env(safe-area-inset-bottom,0px));border-radius:22px 22px 0 0;background:#fffdf8;color:#10283a;outline:1px solid #c9a45a;outline-offset:-7px;box-shadow:0 -18px 48px #04162973}
+#board h2{font-size:22px;margin:2px 0 4px;letter-spacing:.04em;color:#10283a}
+#boardHint{margin:0 0 8px;color:#2f4654;font:14px/1.5 sans-serif}
+#board .tools{gap:8px;margin:0 0 4px}
+#board .tools small{font:14px sans-serif;color:#2f4654}
+#board .tools button{min-height:44px;padding:10px 8px;font-size:15px;color:#1d4d63}
+#fullRankingLink{margin:4px auto 6px;font:15px sans-serif;min-height:44px;display:flex;align-items:center;justify-content:center}
+#boardSearch{margin:4px 0 8px}
+#boardSearch label{margin:0 0 6px;font:15px sans-serif;letter-spacing:.02em;color:#2f4654}
+#nameSearch{height:50px;padding:12px 14px;font-size:16px;border:1px solid #9e9786;border-radius:10px;color:#10283a;background:#fff}
+#searchCount{margin:6px 0 0;color:#2f4654;font:14px/1.45 sans-serif}
+#board #list{padding:6px 0;border-block-color:#d3c19a;-webkit-overflow-scrolling:touch}
+#board .row{grid-template-columns:4.7em minmax(0,1fr) auto auto;min-height:52px;padding:12px 8px;gap:10px;font:17px/1.35 sans-serif;color:#10283a}
+#board .row.pick{padding:12px 8px}
+#board .row b{font-size:18px;color:#8a5418}
+#board .row span{font-size:17px;color:#10283a}
+#board .row .go{font-size:26px;min-width:22px;text-align:center;color:#8a5418}
+#board .row button{min-width:48px;min-height:44px;padding:10px 8px;font-size:15px}
+#board .primary{margin-top:12px;min-height:52px;font-size:17px;width:100%}
+}
 </style>
 <header><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="#f8d99b"/><path d="M7 7L33 33M7 33L33 7"/></svg><b>beniwakareが勝手に決める<wbr>2027年あなたの運勢</b></span><nav><button id="ranking"><svg viewBox="0 0 24 24"><path d="M3 7l5 4 4-7 4 7 5-4-2 10H5ZM5 20h14"/></svg>ランキング</button><button onclick="help.showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2"/></svg>このサイトについて</button></nav></header>
 <svg class="moon" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#ffdb89" stop-opacity=".33"/><stop offset="1" stop-color="#ffdb89" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#edbd6a"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#glow)"/><path fill="url(#gold)" d="M122 48A72 72 0 1 0 192 139A64 64 0 0 1 122 48"/><path fill="#ffe1a2" d="M161 55Q162 83 182 84Q162 85 161 113Q160 85 140 84Q160 83 161 55M199 99l3 11 8 2-8 2-3 11-3-11-8-2 8-2Z"/></svg>
@@ -371,7 +396,7 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 <form id="deleteForm"><label for="key">削除キー</label><input type="password" id="key" required autocomplete="off" autofocus placeholder="削除キーを入力"><div role="alert" id="deleteError"></div>
 <button class="primary danger">削除する</button><button type="button" class="plain" onclick="el('remove').close()">キャンセル</button></form></dialog>
 <dialog id="help" aria-labelledby="aboutTitle"><h2 id="aboutTitle">このサイトについて</h2><p>このサイトには星座x干支x血液型で、あなたの2027年の運勢をbeniwakareが勝手に占うものです。信憑性は全くありませんし、高いから良い、低いから悪いということは一切ありません。</p><p>beniwakareは、あなたの2027年を応援しています。</p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
-<script src="fortune-2027.js?v=4"></script><script>
+<script src="fortune-2027.js?v=5"></script><script>
 const el=id=>document.getElementById(id);
 const signs='牡羊座 牡牛座 双子座 蟹座 獅子座 乙女座 天秤座 蠍座 射手座 山羊座 水瓶座 魚座'.split(' ');
 const animals=Array.from('子丑寅卯辰巳午未申酉戌亥');
