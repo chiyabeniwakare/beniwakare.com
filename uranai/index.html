@@ -413,7 +413,7 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 <button type="button" class="plain" id="shareSaveClose">閉じる</button>
 </dialog>
 <dialog id="help" aria-labelledby="aboutTitle"><h2 id="aboutTitle">このサイトについて</h2><p>このサイトには星座x干支x血液型で、あなたの2027年の運勢をbeniwakareが勝手に占うものです。信憑性は全くありませんし、高いから良い、低いから悪いということは一切ありません。</p><p>beniwakareは、あなたの2027年を応援しています。</p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
-<script src="fortune-2027.js?v=5"></script><script>
+<script src="fortune-2027.js?v=5"></script><script src="in-app-browser.js?v=1"></script><script>
 const el=id=>document.getElementById(id);
 const signs='牡羊座 牡牛座 双子座 蟹座 獅子座 乙女座 天秤座 蠍座 射手座 山羊座 水瓶座 魚座'.split(' ');
 const animals=Array.from('子丑寅卯辰巳午未申酉戌亥');
@@ -646,6 +646,7 @@ function showShareNote(text){
  el('shareNote').textContent=text;
 }
 function isInAppBrowser(ua=navigator.userAgent||''){
+ if(window.BeniInApp&&(!ua||ua===navigator.userAgent))return window.BeniInApp.isInAppBrowser(ua);
  // X in-app browsers usually include Twitter. Other embedded browsers are treated the same.
  // Unknown user agents stay on the normal Safari/Chrome path.
  return /Twitter|TwitterAndroid|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(ua);
