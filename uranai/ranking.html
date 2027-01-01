@@ -1,6 +1,6 @@
-<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>2027年beniwakare占い 全ランキング</title>
+<!doctype html><html lang="ja"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>2027年beniwakare占い 全ランキング</title>
 <style>
-*{box-sizing:border-box}body{margin:0;color:#fff8e6;background:#0a2036;min-height:100svh;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;position:relative;isolation:isolate;padding-bottom:48px}
+*{box-sizing:border-box}body{margin:0;color:#fff8e6;background:#0a2036;min-height:100svh;font-family:"Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif;position:relative;isolation:isolate;padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
 body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:url(night.svg);background-color:#0a2036;background-position:50% 66%;background-size:cover;background-repeat:no-repeat}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px 4%;font-size:18px;letter-spacing:.08em}
 header a{color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px}
@@ -28,11 +28,11 @@ select{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font
 .select:after{content:'';position:absolute;right:12px;top:18px;width:8px;height:8px;border:solid #275061;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);pointer-events:none}
 .filterBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
 #filterCount{font:14px/1.5 sans-serif;color:#2f4654}
-.searchWrap{position:sticky;top:0;z-index:3;background:#fffcf3;padding:8px 0 12px;margin:0 0 4px}
+.searchWrap{padding:8px 0 12px;margin:0 0 4px}
 .searchWrap label,#register label{display:block;margin:0 0 6px;font:15px sans-serif;letter-spacing:.02em;color:#2f4654}
 input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:16px sans-serif;padding:12px 14px;height:48px;color:#10283a;background:#fff}
 #searchCount{display:block;margin:6px 0 0;color:#2f4654;font:14px/1.5 sans-serif}
-#list{border-top:1px solid #dbc9a8;padding:4px 0 0}
+#list{border-top:1px solid #dbc9a8;padding:4px 54px 0 0}
 .row{display:grid;align-items:center;grid-template-columns:78px minmax(0,1fr) auto;text-align:left;padding:12px 8px;gap:10px;min-height:52px;font:16px/1.35 sans-serif;color:inherit;text-decoration:none;border-radius:10px}
 .row+.row{border-top:1px solid #e9dfca}
 .row b{color:#8a5418;font-size:18px;white-space:nowrap}
@@ -51,11 +51,12 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 #save:disabled{opacity:.55;cursor:not-allowed}
 .note{margin:18px 0 0;text-align:center;color:#2f4654;font:14px/1.7 sans-serif}
 #previewBadge{display:inline-block;margin:0 0 8px;padding:3px 8px;border:1px solid #d7bb81;border-radius:999px;color:#8a5418;font:12px sans-serif;letter-spacing:.08em}
+#toTop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:8;width:52px;height:52px;border:1px solid #d7bb81;border-radius:50%;background:#153851;color:#fff7e3;font:22px/1 sans-serif;box-shadow:0 8px 20px #04162955;cursor:pointer}
 [hidden]{display:none!important}
 [role=alert]:not(:empty),[role=status]:not(:empty){margin-top:12px;color:#9b3831;text-align:center;font:14px sans-serif}
 [role=status]:not(:empty){color:#1d4d63}
 @media(max-width:720px){
- body{padding-bottom:36px}
+ body{padding-bottom:calc(88px + env(safe-area-inset-bottom,0px))}
  body::before{background-image:url(night-tall.svg)}
  header{flex-direction:column;padding:16px 5% 8px;gap:10px}
  header b{text-align:center;font-size:15px}
@@ -68,7 +69,7 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 }
 @media(orientation:portrait){body::before{background-image:url(night-tall.svg)}}
 @media(max-width:640px){
- body{padding:0;overflow:hidden;height:100dvh}
+ body{padding:0 0 calc(88px + env(safe-area-inset-bottom,0px));overflow:visible;height:auto}
  header{flex-direction:row;align-items:center;padding:8px 12px 6px;gap:8px;min-height:48px}
  header a{gap:8px;min-width:0}
  header svg{width:22px;height:22px}
@@ -76,20 +77,20 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
  header nav a{padding:8px 12px;min-height:40px;display:flex;align-items:center}
  .orn,.lead{display:none}
  h1{font-size:20px;margin:2px 0 8px;letter-spacing:.04em;white-space:nowrap}
- main{width:100%;margin:0;padding:0 8px 8px;height:calc(100dvh - 48px);display:flex;flex-direction:column}
- section{flex:1;min-height:0;margin:0;padding:18px 14px calc(12px + env(safe-area-inset-bottom,0px));border-radius:20px 20px 0 0;background:#fffdf8;color:#10283a;outline:1px solid #c9a45a;outline-offset:-7px;box-shadow:0 -12px 36px #04162966;display:flex;flex-direction:column}
+ main{width:100%;margin:0;padding:0 8px 8px;height:auto;display:block}
+ section{margin:0;padding:18px 14px 18px;border-radius:20px;background:#fffdf8;color:#10283a;outline:1px solid #c9a45a;outline-offset:-7px;box-shadow:0 12px 36px #04162966;display:block}
  section:before{top:-14px}
- #board{display:flex;flex-direction:column;flex:1;min-height:0}
+ #board{display:block}
  .tools{margin:0 0 6px}
  .tools small{font-size:15px;color:#2f4654}
  .filters{gap:6px;margin:0 0 6px}
  .filters label{font-size:12px}
  select{height:48px;font-size:15px;padding-left:8px;padding-right:22px}
  .select:after{right:9px;top:18px}
- .searchWrap{background:#fffdf8;padding:4px 0 8px}
+ .searchWrap{background:transparent;padding:4px 0 8px}
  .searchWrap label,#register label{font-size:15px;color:#2f4654}
  input{height:50px;font-size:16px;border-color:#9e9786;color:#10283a}
- #list{flex:1;min-height:0;overflow:auto;padding:4px 0 0;-webkit-overflow-scrolling:touch}
+ #list{overflow:visible;padding:4px 54px 0 0}
  .row{grid-template-columns:4.7em minmax(0,1fr) auto;min-height:52px;padding:12px 8px;gap:10px;font:17px/1.35 sans-serif;color:#10283a}
  .row b{font-size:18px;color:#8a5418}
  .row .combo{font-size:16px;color:#10283a}
@@ -146,6 +147,7 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 <div id="statusError" role="alert"></div>
 </section>
 </main>
+<button type="button" id="toTop" aria-label="ページの先頭へ戻る">↑</button>
 <script>
 const el=id=>document.getElementById(id);
 const API='https://beniwakare-uranai-api.dradio.workers.dev';
@@ -357,6 +359,7 @@ el('register').onsubmit=async e=>{
  }catch(err){status.textContent=err.message}
  finally{button.disabled=!acceptingNow}
 };
+el('toTop').onclick=()=>window.scrollTo({top:0,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
 el('reload').onclick=()=>loadRanking();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRanking()});
 setInterval(()=>{if(!document.hidden&&!canView())loadRanking()},15000);
