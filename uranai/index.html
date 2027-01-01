@@ -45,6 +45,9 @@ a.plain{display:inline-block;text-align:center}
 body:has(#result:not([hidden]),#thanks:not([hidden])) main{margin-top:6px}
 body:has(#result:not([hidden]),#thanks:not([hidden])) h1{font-size:clamp(29px,3vw,46px)}
 #result,#thanks{margin-top:30px;padding-block:32px}
+#shareX{display:flex;align-items:center;justify-content:center;width:min(340px,100%);margin:18px auto 0;min-height:52px;border:0;border-radius:40px;background:#111;color:#fff;font:700 17px sans-serif;letter-spacing:.08em;cursor:pointer}
+#shareX:disabled{opacity:.55;cursor:not-allowed}
+#shareNote{display:block;margin:10px auto 0;max-width:420px;color:#2f4654;font:14px/1.6 sans-serif;text-align:center}
 #thanks p{text-align:center}
 #entryName{margin:22px auto 0;max-width:420px;text-align:left}
 #entryName label{justify-content:flex-start}
@@ -325,7 +328,7 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 <div role="alert" id="entryNotice"></div>
 <button class="primary" id="divine"><img src="left.webp" alt=""><span id="divineLabel">登録する</span><img src="rabbit.webp" alt=""></button></form></section></div>
 <section hidden id="thanks" tabindex="-1"><h2>登録が完了しました</h2><p id="thanksLead">お名前と組み合わせを受け付けました。</p><p>ランキングと2027年の運勢は、公開までお待ちください。公開をお楽しみに！</p><button class="plain" id="thanksAgain">入力画面に戻る</button></section>
-<section hidden id="result" tabindex="-1"><p id="who" hidden></p><h2 id="combo"></h2><div id="items"></div><form id="register"><label for="nickname">ランキングに載せる名前</label><input id="nickname" placeholder="ニックネームを入力" maxlength="24" autocomplete="off" required pattern=".*\S.*"><small id="regInfo">登録すると名前と順位がランキングに表示されます。</small><button id="save" class="primary">結果を登録する</button><div role="alert" id="notice"></div></form><button class="plain" id="again">もう一度占う</button><button class="plain" id="backBoard" hidden>ランキングに戻る</button><a class="plain" id="backRanking" href="./ranking.html" hidden>全ランキングに戻る</a></section></main><canvas hidden id="birdSnow" aria-hidden="true"></canvas>
+<section hidden id="result" tabindex="-1"><p id="who" hidden></p><h2 id="combo"></h2><div id="items"></div><form id="register"><label for="nickname">ランキングに載せる名前</label><input id="nickname" placeholder="ニックネームを入力" maxlength="24" autocomplete="off" required pattern=".*\S.*"><small id="regInfo">登録すると名前と順位がランキングに表示されます。</small><button id="save" class="primary">結果を登録する</button><div role="alert" id="notice"></div></form><button type="button" id="shareX">Xでシェア</button><small id="shareNote" hidden></small><button class="plain" id="again">もう一度占う</button><button class="plain" id="backBoard" hidden>ランキングに戻る</button><a class="plain" id="backRanking" href="./ranking.html" hidden>全ランキングに戻る</a></section></main><canvas hidden id="birdSnow" aria-hidden="true"></canvas>
 <dialog id="previewGate" aria-labelledby="previewTitle">
 <h2 id="previewTitle">演出の確認</h2>
 <form id="previewLogin">
@@ -472,7 +475,7 @@ function revealFortune(combo,rankHint,fromRanking=false){
  const a=document.createElement('article');
  a.innerHTML='<strong></strong> <small>／ 576通り中</small><h3>✦ 今年の一言 ✦</h3><p></p>';
  a.querySelector('strong').textContent=found.rank+'位';a.querySelector('p').textContent=found.message;items.append(a);
- selected=found.combo;el('notice').textContent='';
+ selected=found.combo;el('notice').textContent='';shareRank=found.rank;shareCombo=comboLabel(found.combo);shareMessage=found.message;el('shareNote').hidden=true;el('shareNote').textContent='';
  el('register').hidden=fromRanking||document.body.classList.contains('previewing');
  el('again').hidden=fromRanking;
  el('backBoard').hidden=!fromRanking||fromRankingPage;
@@ -529,6 +532,108 @@ el('backBoard').onclick=()=>{
  loadBoard()
 };
 let selected='',targetId,revision=0,fromBoard=false,fromRankingPage=false,rankingReturn=false,acceptingNow=true,boardRows=[];
+let shareRank=0,shareCombo='',shareMessage='';
+const SHARE_URL='https://beniwakare.com/uranai/';
+function artForRank(rank){
+ if(rank>=1&&rank<=100)return 'wow.webp';
+ if(rank<=200)return 'ladybug.webp';
+ if(rank<=300)return 'pop.webp';
+ if(rank<=400)return 'mantis.png';
+ if(rank<=500)return 'bird.webp';
+ return 'beniwakare.webp'
+}
+function loadShareImage(src){
+ return new Promise((resolve,reject)=>{
+  const img=new Image();
+  img.onload=()=>resolve(img);
+  img.onerror=()=>reject(Error('画像を読み込めませんでした。'));
+  img.src=src;
+ })
+}
+function wrapShareText(ctx,text,maxWidth){
+ const chars=[...String(text||'')],lines=[];
+ let line='';
+ for(const ch of chars){
+  const next=line+ch;
+  if(ctx.measureText(next).width>maxWidth&&line){lines.push(line);line=ch}
+  else line=next;
+ }
+ if(line)lines.push(line);
+ return lines
+}
+async function buildShareImage(){
+ if(!shareRank)throw Error('運勢を表示できませんでした。');
+ if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+ const art=await loadShareImage(artForRank(shareRank));
+ if(!art.naturalWidth)throw Error('画像を読み込めませんでした。');
+ const canvas=document.createElement('canvas');
+ canvas.width=1080;canvas.height=1350;
+ const ctx=canvas.getContext('2d');
+ ctx.fillStyle='#0a2036';ctx.fillRect(0,0,1080,1350);
+ ctx.fillStyle='#fffcf3';
+ roundRect(ctx,54,54,972,1242,36);ctx.fill();
+ ctx.strokeStyle='#d7bb81';ctx.lineWidth=3;roundRect(ctx,70,70,940,1210,28);ctx.stroke();
+ ctx.fillStyle='#8a5418';ctx.textAlign='center';
+ ctx.font='600 42px "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif';
+ ctx.fillText('2027年beniwakare占い',540,150);
+ const maxArt=420,scale=Math.min(maxArt/art.naturalWidth,maxArt/art.naturalHeight);
+ const aw=art.naturalWidth*scale,ah=art.naturalHeight*scale;
+ ctx.drawImage(art,(1080-aw)/2,180,aw,ah);
+ ctx.fillStyle='#122d42';
+ ctx.font='600 40px "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif';
+ ctx.fillText(shareCombo,540,180+ah+70);
+ ctx.fillStyle='#976927';
+ ctx.font='700 92px Georgia,"Yu Mincho",serif';
+ ctx.fillText(shareRank+'位',540,180+ah+180);
+ ctx.fillStyle='#536672';
+ ctx.font='28px sans-serif';
+ ctx.fillText('576通り中',540,180+ah+230);
+ ctx.fillStyle='#8a5418';
+ ctx.font='600 32px "Yu Mincho","Hiragino Mincho ProN",serif';
+ ctx.fillText('今年の一言',540,180+ah+300);
+ ctx.fillStyle='#122d42';
+ ctx.font='32px "Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif';
+ const lines=wrapShareText(ctx,shareMessage,820);
+ let y=180+ah+360;
+ for(const line of lines.slice(0,8)){ctx.fillText(line,540,y);y+=48}
+ ctx.fillStyle='#2f4654';
+ ctx.font='28px sans-serif';
+ ctx.fillText('beniwakare.com/uranai',540,1238);
+ return canvas
+}
+function roundRect(ctx,x,y,w,h,r){
+ ctx.beginPath();
+ ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath()
+}
+function shareText(){return '2027年beniwakare占いで'+shareRank+'位だった！ #beniwakare占い'}
+function intentUrl(){return 'https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL)}
+function downloadBlob(blob,name){
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(a.href),30000)
+}
+async function shareResult(){
+ const button=el('shareX');button.disabled=true;
+ el('shareNote').hidden=true;el('shareNote').textContent='';
+ try{
+  const canvas=await buildShareImage();
+  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('画像を作成できませんでした。')),'image/png'));
+  const file=new File([blob],'beniwakare-2027-'+shareRank+'.png',{type:'image/png'});
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+   await navigator.share({files:[file],text:shareText(),url:SHARE_URL,title:'2027年beniwakare占い'});
+   return
+  }
+  downloadBlob(blob,file.name);
+  window.open(intentUrl(),'_blank','noopener');
+  el('shareNote').hidden=false;
+  el('shareNote').textContent='画像を保存しました。開いたXの投稿画面に、保存した画像を添付してください。';
+ }catch(err){
+  if(err&&err.name==='AbortError')return;
+  el('shareNote').hidden=false;
+  el('shareNote').textContent=err.message||'シェアできませんでした。もう一度お試しください。';
+ }finally{button.disabled=false}
+}
+el('shareX').onclick=()=>shareResult();
 const previewRequested=new URLSearchParams(location.search).get('preview')==='1';
 const rankingPreviewToken=(()=>{const t=new URLSearchParams(location.search).get('preview')||'';return t&&t!=='1'?t:''})();
 const RANKING_PREVIEW_HASH='769177c97446dc13d011703f585d5092da17a9c566eb894b3e5735db28b8cbe1';
