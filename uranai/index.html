@@ -641,9 +641,9 @@ function shareDisplayName(){
 }
 function shareText(){
  const name=shareDisplayName();
- return (name?name+'は':'')+'2027年beniwakare占いで'+shareRank+'位だった！ #beniwakare占い'
+ return (name?name+'は':'')+'2027年beniwakare占いで'+shareRank+'位だった！\n'+SHARE_URL+'\n#beniwakare占い'
 }
-function intentUrl(){return 'https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL)}
+function intentUrl(){return 'https://x.com/intent/post?text='+encodeURIComponent(shareText())}
 function showShareNote(text){
  el('shareNote').hidden=false;
  el('shareNote').textContent=text;
@@ -781,7 +781,7 @@ function shareResult(){
   el('shareNote').hidden=true;el('shareNote').textContent='';
   let pending;
   try{
-   pending=navigator.share({files:[shareFile],text:shareText(),url:SHARE_URL});
+   pending=navigator.share({files:[shareFile],text:shareText()});
   }catch(err){
    pending=Promise.reject(err);
   }
