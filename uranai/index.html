@@ -530,6 +530,20 @@ el('backBoard').onclick=()=>{
 };
 let selected='',targetId,revision=0,fromBoard=false,fromRankingPage=false,rankingReturn=false,acceptingNow=true,boardRows=[];
 const previewRequested=new URLSearchParams(location.search).get('preview')==='1';
+const rankingPreviewToken=(()=>{const t=new URLSearchParams(location.search).get('preview')||'';return t&&t!=='1'?t:''})();
+const RANKING_PREVIEW_HASH='769177c97446dc13d011703f585d5092da17a9c566eb894b3e5735db28b8cbe1';
+let rankingPreviewOk=false;
+async function sha256Hex(text){
+ const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
+ return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')
+}
+async function checkRankingPreview(){
+ if(!rankingPreviewToken||!crypto?.subtle)return false;
+ try{return (await sha256Hex(rankingPreviewToken))===RANKING_PREVIEW_HASH}catch{return false}
+}
+function rankingBackHref(){
+ return rankingPreviewOk&&rankingPreviewToken?'./ranking.html?preview='+encodeURIComponent(rankingPreviewToken):'./ranking.html'
+}
 async function api(method='GET',body){
  const resp=await fetch('https://beniwakare-uranai-api.dradio.workers.dev',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(method==='DELETE'?{...body,action:'delete'}:body??{action:'public'})});
  const data=await resp.json().catch(()=>null);
@@ -738,10 +752,12 @@ function sharedFortuneParams(){
 }
 function openSharedFortune(s){
  const shared=sharedFortuneParams();
- if(!shared||!s||!s.public||previewRequested)return;
+ if(!shared||!s||previewRequested)return;
+ if(!s.public&&!rankingPreviewOk)return;
  try{
  fromRankingPage=true;
  revealFortune(shared.combo,shared.rank,true);
+ el('backRanking').href=rankingBackHref();
  if(shared.name){
  el('who').hidden=false;
  el('who').textContent=shared.name+' さんの運勢';
@@ -866,6 +882,6 @@ if(new URLSearchParams(location.search).get('preview')==='1'){
  };
 }else{
  applyEntryMode();
- statusCheck().then(openSharedFortune).catch(err=>{el('entryNotice').textContent=err.message});
+ checkRankingPreview().then(ok=>{rankingPreviewOk=ok;return statusCheck()}).then(openSharedFortune).catch(err=>{el('entryNotice').textContent=err.message});
 }
 </script></html>
