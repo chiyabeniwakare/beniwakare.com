@@ -20,22 +20,39 @@ section:before{content:'✦';position:absolute;top:-17px;left:calc(50% - 17px);b
 .back,.plain{display:inline-block;color:#245467;font:16px sans-serif;text-underline-offset:4px}
 .tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 8px}
 .tools small{font:14px sans-serif;color:#2f4654}
-.tools button{font:15px sans-serif;color:#1d4d63;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 6px;min-height:44px}
+.tools button,.clearBtn{font:15px sans-serif;color:#1d4d63;background:none;border:0;text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:10px 6px;min-height:44px}
+.filters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.filters label{display:block;margin:0 0 4px;font:13px sans-serif;letter-spacing:.02em;color:#2f4654}
+select{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:16px sans-serif;padding:0 28px 0 10px;height:48px;color:#10283a;background:#fff;appearance:none}
+.select{position:relative}
+.select:after{content:'';position:absolute;right:12px;top:18px;width:8px;height:8px;border:solid #275061;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);pointer-events:none}
+.filterBar{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+#filterCount{font:14px/1.5 sans-serif;color:#2f4654}
 .searchWrap{position:sticky;top:0;z-index:3;background:#fffcf3;padding:8px 0 12px;margin:0 0 4px}
-.searchWrap label{display:block;margin:0 0 6px;font:15px sans-serif;letter-spacing:.02em;color:#2f4654}
+.searchWrap label,#register label{display:block;margin:0 0 6px;font:15px sans-serif;letter-spacing:.02em;color:#2f4654}
 input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:16px sans-serif;padding:12px 14px;height:48px;color:#10283a;background:#fff}
 #searchCount{display:block;margin:6px 0 0;color:#2f4654;font:14px/1.5 sans-serif}
 #list{border-top:1px solid #dbc9a8;padding:4px 0 0}
 .row{display:grid;align-items:center;grid-template-columns:78px minmax(0,1fr) auto;text-align:left;padding:12px 8px;gap:10px;min-height:52px;font:16px/1.35 sans-serif;color:inherit;text-decoration:none;border-radius:10px}
 .row+.row{border-top:1px solid #e9dfca}
 .row b{color:#8a5418;font-size:18px;white-space:nowrap}
-.row span{overflow-wrap:anywhere;line-height:1.35}
+.row .meta{display:flex;flex-direction:column;gap:2px;min-width:0}
+.row .combo{overflow-wrap:anywhere;line-height:1.35;color:#10283a}
+.row .who{font:14px/1.35 sans-serif;color:#2f4654;overflow-wrap:anywhere}
 .row .go{color:#906126;font:22px/1 sans-serif;padding:0 2px}
 .row:hover,.row:focus-visible{background:#faedc9}
 .row:active{background:#f3e0b0}
+.row.featured{background:#faedc9;outline:2px solid #c9a45a;outline-offset:-2px;padding:14px 10px;min-height:64px}
+.row.featured b{font-size:22px}
+.row.featured .combo{font-size:18px;font-weight:700}
+#register{margin:12px 0 4px;padding:12px 0 0;border-top:1px solid #dbc9a8}
+#register small{display:block;margin:8px 0 0;color:#2f4654;font:14px/1.6 sans-serif}
+#save{display:flex;align-items:center;justify-content:center;width:100%;margin:12px 0 0;min-height:52px;border:0;border-radius:40px;background:linear-gradient(110deg,#153851,#155060);color:#fff7e3;font:700 17px sans-serif;letter-spacing:.12em;cursor:pointer}
+#save:disabled{opacity:.55;cursor:not-allowed}
 .note{margin:18px 0 0;text-align:center;color:#2f4654;font:14px/1.7 sans-serif}
 [hidden]{display:none!important}
-[role=alert]:not(:empty){margin-top:12px;color:#9b3831;text-align:center;font:14px sans-serif}
+[role=alert]:not(:empty),[role=status]:not(:empty){margin-top:12px;color:#9b3831;text-align:center;font:14px sans-serif}
+[role=status]:not(:empty){color:#1d4d63}
 @media(max-width:720px){
  body{padding-bottom:36px}
  body::before{background-image:url(night-tall.svg)}
@@ -46,7 +63,7 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
  h1{font-size:7.4vw;white-space:nowrap}
  .moon{width:12vw;top:9svh;right:3%}
  section{padding:30px 18px 22px}
- .row{grid-template-columns:64px 1fr auto;padding:11px 4px}
+ .row{grid-template-columns:64px minmax(0,1fr) auto;padding:11px 4px}
 }
 @media(orientation:portrait){body::before{background-image:url(night-tall.svg)}}
 @media(max-width:640px){
@@ -64,17 +81,26 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
  #board{display:flex;flex-direction:column;flex:1;min-height:0}
  .tools{margin:0 0 6px}
  .tools small{font-size:15px;color:#2f4654}
- .searchWrap{background:#fffdf8;padding:4px 0 10px}
- .searchWrap label{font-size:15px;color:#2f4654}
+ .filters{gap:6px;margin:0 0 6px}
+ .filters label{font-size:12px}
+ select{height:48px;font-size:15px;padding-left:8px;padding-right:22px}
+ .select:after{right:9px;top:18px}
+ .searchWrap{background:#fffdf8;padding:4px 0 8px}
+ .searchWrap label,#register label{font-size:15px;color:#2f4654}
  input{height:50px;font-size:16px;border-color:#9e9786;color:#10283a}
  #list{flex:1;min-height:0;overflow:auto;padding:4px 0 0;-webkit-overflow-scrolling:touch}
  .row{grid-template-columns:4.7em minmax(0,1fr) auto;min-height:52px;padding:12px 8px;gap:10px;font:17px/1.35 sans-serif;color:#10283a}
  .row b{font-size:18px;color:#8a5418}
- .row span{font-size:17px;color:#10283a}
+ .row .combo{font-size:16px;color:#10283a}
+ .row .who{font-size:14px}
  .row .go{font-size:26px;color:#8a5418}
  .note{margin:10px 0 0;font-size:14px;color:#2f4654}
  .wait{padding:36px 8px 16px}
  .wait p{font-size:18px;color:#10283a}
+ #register{margin:8px 0 0;padding-top:8px}
+}
+@media(max-width:360px){
+ .filters{grid-template-columns:1fr}
 }
 </style>
 <header>
@@ -94,13 +120,26 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 </div>
 <div id="board" hidden>
 <div class="tools"><small id="total">読み込み中…</small><button type="button" id="reload">更新</button></div>
+<div class="filters">
+<div><label for="sign">星座</label><div class="select"><select id="sign"><option value="">すべて</option></select></div></div>
+<div><label for="eto">干支</label><div class="select"><select id="eto"><option value="">すべて</option></select></div></div>
+<div><label for="blood">血液型</label><div class="select"><select id="blood"><option value="">すべて</option></select></div></div>
+</div>
+<div class="filterBar"><small id="filterCount">576通り</small><button type="button" class="clearBtn" id="clearFilters">条件をクリア</button></div>
 <div class="searchWrap">
 <label for="nameSearch">名前で探す</label>
 <input id="nameSearch" type="search" placeholder="名前の一部を入力" autocomplete="off" enterkeyhint="search">
 <small id="searchCount" hidden></small>
 </div>
+<form id="register" hidden>
+<label for="nickname">ランキングに載せる名前</label>
+<input id="nickname" placeholder="ニックネームを入力" maxlength="24" autocomplete="off" required pattern=".*\S.*">
+<small id="regInfo">登録すると名前と順位がランキングに表示されます。</small>
+<button id="save" type="submit">登録する</button>
+<div role="status" id="notice"></div>
+</form>
 <div id="list" aria-live="polite"></div>
-<p class="note">行をタップすると、その人の運勢が見られます。</p>
+<p class="note">行をタップすると運勢が見られます。</p>
 </div>
 <div id="statusError" role="alert"></div>
 </section>
@@ -108,12 +147,26 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 <script>
 const el=id=>document.getElementById(id);
 const API='https://beniwakare-uranai-api.dradio.workers.dev';
-let rows=[],publicNow=false,loadId=0;
+const signs='牡羊座 牡牛座 双子座 蟹座 獅子座 乙女座 天秤座 蠍座 射手座 山羊座 水瓶座 魚座'.split(' ');
+const animals=Array.from('子丑寅卯辰巳午未申酉戌亥');
+function fill(id,values,kana){values.forEach((v,i)=>el(id).add(new Option(kana?v+'（'+kana.split(' ')[i]+'）':v,v)))}
+fill('sign',signs);
+fill('eto',animals);
+fill('blood',['A型','B型','O型','AB型']);
+let rows=[],comboRows=[],publicNow=false,acceptingNow=true,loadId=0,ranksLoaded=false;
 async function api(body){
  const resp=await fetch(API,{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  const data=await resp.json().catch(()=>null);
  if(!resp.ok||data==null)throw Object.assign(Error(data?.error||'接続できませんでした。もう一度お試しください。'),{status:resp.status,data});
  return data
+}
+function parseCombo(combo){
+ const m=String(combo||'').match(/^(.+座)(.)(.+型)$/u);
+ return m?{sign:m[1],eto:m[2],blood:m[3]}:null
+}
+function comboLabel(combo){
+ const p=parseCombo(combo);
+ return p?p.sign+' × '+p.eto+' × '+p.blood:(combo||'')
 }
 function fortuneHref(row){
  const q=new URLSearchParams();
@@ -122,45 +175,104 @@ function fortuneHref(row){
  if(row.name)q.set('name',row.name);
  return './?'+q.toString()
 }
+function selectedCombo(){
+ const sign=el('sign').value,eto=el('eto').value,blood=el('blood').value;
+ return sign&&eto&&blood?sign+eto+blood:''
+}
 function searchQuery(){return (el('nameSearch').value||'').trim().toLowerCase()}
+function namesByCombo(){
+ const map=new Map();
+ for(const r of rows){
+  if(!r||!r.combo)continue;
+  const list=map.get(r.combo)||[];
+  if(r.name)list.push(r.name);
+  map.set(r.combo,list);
+ }
+ return map
+}
 function visibleRows(){
- const q=searchQuery();
- const sorted=rows.slice().sort((a,b)=>Number(a.rank)-Number(b.rank));
- if(!q)return sorted;
- return sorted.filter(r=>String(r.name||'').toLowerCase().includes(q))
+ const sign=el('sign').value,eto=el('eto').value,blood=el('blood').value,q=searchQuery();
+ const names=namesByCombo();
+ return comboRows.filter(r=>{
+  if(sign&&r.sign!==sign)return false;
+  if(eto&&r.eto!==eto)return false;
+  if(blood&&r.blood!==blood)return false;
+  if(!q)return true;
+  const people=(names.get(r.combo)||[]).join(' ').toLowerCase();
+  return people.includes(q)||comboLabel(r.combo).toLowerCase().includes(q)||String(r.rank).includes(q)
+ }).sort((a,b)=>a.rank-b.rank).map(r=>({...r,name:(names.get(r.combo)||[])[0]||'',names:names.get(r.combo)||[]}))
+}
+function applyRegisterState(){
+ const combo=selectedCombo();
+ const show=publicNow&&!!combo;
+ el('register').hidden=!show;
+ el('nickname').disabled=!acceptingNow;
+ el('save').disabled=!acceptingNow;
+ el('regInfo').textContent=!acceptingNow?'現在、登録受付を停止しています。':'登録すると名前と順位がランキングに表示されます。';
 }
 function render(){
- const list=el('list'),shown=visibleRows(),q=searchQuery();
- el('total').textContent='登録 '+rows.length+'件';
+ const list=el('list'),shown=visibleRows(),q=searchQuery(),combo=selectedCombo();
+ el('total').textContent='全'+comboRows.length+'通り ／ 登録 '+rows.length+'件';
+ el('filterCount').textContent=shown.length+'件 / 全'+comboRows.length+'通り';
  if(!q){el('searchCount').hidden=true;el('searchCount').textContent=''}
- else{el('searchCount').hidden=false;el('searchCount').textContent=shown.length+'件 / 全'+rows.length+'件'}
- if(!rows.length){list.textContent='まだ登録はありません。';return}
- if(!shown.length){list.textContent='該当する名前が見つかりません';return}
+ else{el('searchCount').hidden=false;el('searchCount').textContent=shown.length+'件 / 全'+comboRows.length+'通り'}
+ applyRegisterState();
+ if(!comboRows.length){list.textContent='順位データを読み込めませんでした。';return}
+ if(!shown.length){list.textContent=q?'該当する組み合わせが見つかりません':'該当する組み合わせがありません';return}
  list.replaceChildren();
  for(const r of shown){
   const a=document.createElement('a');
-  a.className='row';
+  a.className='row'+(combo&&r.combo===combo?' featured':'');
   a.href=fortuneHref(r);
-  a.setAttribute('aria-label',r.rank+'位 '+r.name+'の運勢を見る');
+  a.setAttribute('aria-label',r.rank+'位 '+comboLabel(r.combo)+(r.names.length?' '+r.names.join('、'):'')+'の運勢を見る');
   const rank=document.createElement('b');rank.textContent=r.rank+'位';
-  const name=document.createElement('span');name.textContent=r.name;
+  const meta=document.createElement('span');meta.className='meta';
+  const label=document.createElement('span');label.className='combo';label.textContent=comboLabel(r.combo);
+  meta.append(label);
+  if(r.names.length){
+   const who=document.createElement('span');who.className='who';who.textContent=r.names.join('、');
+   meta.append(who);
+  }
   const go=document.createElement('span');go.className='go';go.setAttribute('aria-hidden','true');go.textContent='›';
-  a.append(rank,name,go);
+  a.append(rank,meta,go);
   list.append(a)
  }
 }
+function clearBoardData(){
+ rows=[];comboRows=[];ranksLoaded=false;
+ el('list').replaceChildren();
+ el('nameSearch').value='';
+ el('nickname').value='';
+ el('notice').textContent='';
+ el('sign').value='';el('eto').value='';el('blood').value='';
+ el('register').hidden=true;
+}
 function showWait(){
- publicNow=false;rows=[];
+ publicNow=false;
  el('loading').hidden=true;
  el('board').hidden=true;
  el('wait').hidden=false;
- el('list').replaceChildren();
- el('nameSearch').value='';
+ clearBoardData();
 }
 function showBoard(){
  el('loading').hidden=true;
  el('wait').hidden=true;
  el('board').hidden=false;
+}
+async function loadRanks(){
+ if(ranksLoaded&&comboRows.length===576)return;
+ const resp=await fetch('ranks.json',{cache:'no-store'});
+ if(!resp.ok)throw Error('順位データを読み込めませんでした。「更新」を押してください。');
+ const data=await resp.json();
+ const next=[];
+ for(const [combo,rank] of Object.entries(data||{})){
+  const p=parseCombo(combo);
+  if(!p)continue;
+  next.push({combo,rank:Number(rank),sign:p.sign,eto:p.eto,blood:p.blood});
+ }
+ if(next.length!==576)throw Error('順位データを読み込めませんでした。「更新」を押してください。');
+ comboRows=next;
+ ranksLoaded=true;
 }
 async function loadRanking(){
  const version=++loadId;
@@ -168,10 +280,13 @@ async function loadRanking(){
  try{
   const status=await api({action:'status'});
   if(version!==loadId)return;
+  acceptingNow=status.accepting!==false;
   if(!status.public){showWait();return}
   publicNow=true;
   showBoard();
   el('list').textContent='読み込み中…';
+  await loadRanks();
+  if(version!==loadId)return;
   const data=await api({action:'public'});
   if(version!==loadId)return;
   if(!Array.isArray(data))throw Error('一覧を取得できませんでした。「更新」を押してください。');
@@ -186,10 +301,33 @@ async function loadRanking(){
    return
   }
   el('statusError').textContent=err.message||'一覧を取得できませんでした。「更新」を押してください。';
-  if(!rows.length)el('list').textContent='一覧を取得できませんでした。「更新」を押してください。'
+  if(!comboRows.length)el('list').textContent='一覧を取得できませんでした。「更新」を押してください。'
  }
 }
-el('nameSearch').addEventListener('input',()=>{if(publicNow)render()});
+function refreshView(){if(publicNow)render()}
+el('sign').onchange=refreshView;
+el('eto').onchange=refreshView;
+el('blood').onchange=refreshView;
+el('nameSearch').addEventListener('input',refreshView);
+el('clearFilters').onclick=()=>{
+ el('sign').value='';el('eto').value='';el('blood').value='';el('nameSearch').value='';
+ el('notice').textContent='';
+ refreshView();
+};
+el('register').onsubmit=async e=>{
+ e.preventDefault();
+ const combo=selectedCombo();
+ if(!combo||!publicNow)return;
+ const button=el('save');button.disabled=true;
+ const status=el('notice');status.textContent='';
+ try{
+  await api({action:'register',name:el('nickname').value,combo});
+  status.textContent='ランキングに登録しました。';
+  const data=await api({action:'public'});
+  if(Array.isArray(data)){rows=data;render()}
+ }catch(err){status.textContent=err.message}
+ finally{button.disabled=!acceptingNow}
+};
 el('reload').onclick=()=>loadRanking();
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)loadRanking()});
 setInterval(()=>{if(!document.hidden&&!publicNow)loadRanking()},15000);
