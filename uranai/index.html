@@ -51,6 +51,11 @@ body:has(#result:not([hidden]),#thanks:not([hidden])) h1{font-size:clamp(29px,3v
 #shareX{display:flex;align-items:center;justify-content:center;width:min(340px,100%);margin:12px auto 0;min-height:52px;border:0;border-radius:40px;background:#111;color:#fff;font:700 17px sans-serif;letter-spacing:.08em;cursor:pointer}
 #shareX:disabled{opacity:.55;cursor:not-allowed}
 #shareNote{display:block;margin:10px auto 0;max-width:420px;color:#2f4654;font:14px/1.6 sans-serif;text-align:center}
+#shareSave{width:min(92%,420px);padding:22px 18px 18px;text-align:center}
+#shareSave img{display:block;width:100%;height:auto;max-height:62dvh;object-fit:contain;margin:0 auto 12px;border-radius:12px;background:#0a2036}
+#shareSave p{margin:0 0 14px;font:15px/1.7 sans-serif;text-align:center;color:#122d42}
+#shareSaveOpen{display:flex;align-items:center;justify-content:center;width:100%;min-height:48px;border-radius:40px;background:#111;color:#fff;font:700 16px sans-serif;text-decoration:none}
+#shareSaveClose{margin-top:10px}
 #thanks p{text-align:center}
 #entryName{margin:22px auto 0;max-width:420px;text-align:left}
 #entryName label{justify-content:flex-start}
@@ -401,6 +406,12 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 <dialog id="remove" aria-labelledby="deleteTitle"><h2 id="deleteTitle">登録を削除</h2><p id="target"></p>
 <form id="deleteForm"><label for="key">削除キー</label><input type="password" id="key" required autocomplete="off" autofocus placeholder="削除キーを入力"><div role="alert" id="deleteError"></div>
 <button class="primary danger">削除する</button><button type="button" class="plain" onclick="el('remove').close()">キャンセル</button></form></dialog>
+<dialog id="shareSave" aria-labelledby="shareSaveText">
+<p id="shareSaveText">画像を長押しして「写真に保存」してから、下のボタンでXを開いて画像を追加してね</p>
+<img id="shareSaveImg" alt="シェア用の運勢画像">
+<a id="shareSaveOpen" href="https://x.com/intent/post">Xで投稿を開く</a>
+<button type="button" class="plain" id="shareSaveClose">閉じる</button>
+</dialog>
 <dialog id="help" aria-labelledby="aboutTitle"><h2 id="aboutTitle">このサイトについて</h2><p>このサイトには星座x干支x血液型で、あなたの2027年の運勢をbeniwakareが勝手に占うものです。信憑性は全くありませんし、高いから良い、低いから悪いということは一切ありません。</p><p>beniwakareは、あなたの2027年を応援しています。</p><form method="dialog"><button class="primary">閉じる</button></form></dialog>
 <script src="fortune-2027.js?v=5"></script><script>
 const el=id=>document.getElementById(id);
@@ -630,14 +641,14 @@ function shareText(){
  return (name?name+'は':'')+'2027年beniwakare占いで'+shareRank+'位だった！ #beniwakare占い'
 }
 function intentUrl(){return 'https://x.com/intent/post?text='+encodeURIComponent(shareText())+'&url='+encodeURIComponent(SHARE_URL)}
-function downloadBlob(blob,name){
- const a=document.createElement('a');
- a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(a.href),30000)
-}
 function showShareNote(text){
  el('shareNote').hidden=false;
  el('shareNote').textContent=text;
+}
+function isInAppBrowser(ua=navigator.userAgent||''){
+ // X in-app browsers usually include Twitter. Other embedded browsers are treated the same.
+ // Unknown user agents stay on the normal Safari/Chrome path.
+ return /Twitter|TwitterAndroid|FBAN|FBAV|Instagram|Line\/|MicroMessenger|; wv\)/i.test(ua);
 }
 function openShareIntent(){
  // Open X during the tap gesture so iOS Safari does not block it.
@@ -646,9 +657,25 @@ function openShareIntent(){
  const opened=window.open(url,'_blank');
  if(!opened)location.href=url;
 }
+let shareSaveUrl='';
+function closeShareSave(){
+ const dialog=el('shareSave');
+ if(dialog.open)dialog.close();
+ if(shareSaveUrl){URL.revokeObjectURL(shareSaveUrl);shareSaveUrl=''}
+ el('shareSaveImg').removeAttribute('src');
+}
+async function showShareSave(blobPromise){
+ const blob=await blobPromise;
+ closeShareSave();
+ shareSaveUrl=URL.createObjectURL(blob);
+ el('shareSaveImg').src=shareSaveUrl;
+ el('shareSaveOpen').href=intentUrl();
+ el('shareSave').showModal();
+}
 function shareResult(){
  const button=el('shareX');button.disabled=true;
  el('shareNote').hidden=true;el('shareNote').textContent='';
+ const inApp=isInAppBrowser();
  const blobPromise=buildShareImage().then(canvas=>new Promise((resolve,reject)=>{
   canvas.toBlob(b=>b?resolve(b):reject(Error('画像を作成できませんでした。')),'image/png');
  }));
@@ -659,20 +686,28 @@ function shareResult(){
  }catch(err){
   writePromise=Promise.reject(err);
  }
- openShareIntent();
+ // In-app browsers often cannot keep a copied image after leaving the page,
+ // so wait until the image is on screen before offering the X link.
+ if(!inApp)openShareIntent();
  writePromise.then(()=>{
+  if(inApp)return showShareSave(blobPromise);
   showShareNote('画像をコピーしました。Xの投稿欄を長押しして「ペースト」で画像を貼り付けてね');
  }).catch(async()=>{
   try{
-   const blob=await blobPromise;
-   downloadBlob(blob,'beniwakare-2027-'+shareRank+'.png');
-   showShareNote('画像を保存しました。Xの投稿欄を長押しして「ペースト」で画像を貼り付けてね');
+   await showShareSave(blobPromise);
   }catch(err){
    showShareNote(err.message||'シェアできませんでした。もう一度お試しください。');
   }
  }).finally(()=>{button.disabled=false});
 }
 el('shareX').onclick=()=>shareResult();
+el('shareSaveClose').onclick=()=>closeShareSave();
+el('shareSave').addEventListener('close',()=>{if(shareSaveUrl){URL.revokeObjectURL(shareSaveUrl);shareSaveUrl=''}});
+el('shareSaveOpen').addEventListener('click',e=>{
+ // Stay on this page until the image is visible, then open X from this tap.
+ e.preventDefault();
+ location.href=el('shareSaveOpen').href;
+});
 const previewRequested=new URLSearchParams(location.search).get('preview')==='1';
 const rankingPreviewToken=(()=>{const t=new URLSearchParams(location.search).get('preview')||'';return t&&t!=='1'?t:''})();
 const RANKING_PREVIEW_HASH='769177c97446dc13d011703f585d5092da17a9c566eb894b3e5735db28b8cbe1';
