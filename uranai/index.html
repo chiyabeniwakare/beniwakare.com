@@ -318,7 +318,7 @@ body:has(#gate.night[open]) #dawn .moon{display:block;animation:none}
 #board .primary{margin-top:12px;min-height:52px;font-size:17px;width:100%}
 }
 </style>
-<header><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="#f8d99b"/><path d="M7 7L33 33M7 33L33 7"/></svg><b>beniwakareが勝手に決める<wbr>2027年あなたの運勢</b></span><nav><button id="ranking"><svg viewBox="0 0 24 24"><path d="M3 7l5 4 4-7 4 7 5-4-2 10H5ZM5 20h14"/></svg>ランキング</button><button onclick="help.showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2"/></svg>このサイトについて</button></nav></header>
+<header><span><svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="14"/><path d="M20 1Q21 19 39 20Q21 21 20 39Q19 21 1 20Q19 19 20 1Z" fill="#f8d99b"/><path d="M7 7L33 33M7 33L33 7"/></svg><b>beniwakareが勝手に決める<br>2027年あなたの運勢</b></span><nav><button id="ranking"><svg viewBox="0 0 24 24"><path d="M3 7l5 4 4-7 4 7 5-4-2 10H5ZM5 20h14"/></svg>ランキング</button><button onclick="help.showModal()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 5 2.2Q12 12 12 14M12 17v.2"/></svg>このサイトについて</button></nav></header>
 <svg class="moon" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#ffdb89" stop-opacity=".33"/><stop offset="1" stop-color="#ffdb89" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#edbd6a"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#glow)"/><path fill="url(#gold)" d="M122 48A72 72 0 1 0 192 139A64 64 0 0 1 122 48"/><path fill="#ffe1a2" d="M161 55Q162 83 182 84Q162 85 161 113Q160 85 140 84Q160 83 161 55M199 99l3 11 8 2-8 2-3 11-3-11-8-2 8-2Z"/></svg>
 <main><div class="orn"><div class="trail"><div class="walker"><img id="mantisArt" src="mantis.png" alt="てくてく歩くカマキリ"><img id="birdArt" src="bird.webp" alt="てくてく歩く鳥"><img id="bugArt" src="ladybug.webp" alt="てくてく歩くてんとうむし"></div></div><img id="popSign" width="1000" height="1000" src="pop.webp" alt="じゃかいよ"><img id="celebrate" width="1000" height="1000" src="wow.webp" alt="すごい！ 100位以内おめでとう！"><img id="reader" width="996" height="992" src="beniwakare.webp" alt="水晶玉に手をかざす占い師beniwakare"></div><h1><b>2027</b>年の運勢</h1>
 <div id="entry"><p class="intro" id="intro">星座・干支・血液型を選んで、ランキングに載せる名前を入力してください。</p>
@@ -635,26 +635,42 @@ function downloadBlob(blob,name){
  a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();
  setTimeout(()=>URL.revokeObjectURL(a.href),30000)
 }
-async function shareResult(){
+function showShareNote(text){
+ el('shareNote').hidden=false;
+ el('shareNote').textContent=text;
+}
+function openShareIntent(){
+ // Open X during the tap gesture so iOS Safari does not block it.
+ // Keep this page open for the paste instruction; use location.href only if the popup is blocked.
+ const url=intentUrl();
+ const opened=window.open(url,'_blank');
+ if(!opened)location.href=url;
+}
+function shareResult(){
  const button=el('shareX');button.disabled=true;
  el('shareNote').hidden=true;el('shareNote').textContent='';
+ const blobPromise=buildShareImage().then(canvas=>new Promise((resolve,reject)=>{
+  canvas.toBlob(b=>b?resolve(b):reject(Error('画像を作成できませんでした。')),'image/png');
+ }));
+ let writePromise;
  try{
-  const canvas=await buildShareImage();
-  const blob=await new Promise((resolve,reject)=>canvas.toBlob(b=>b?resolve(b):reject(Error('画像を作成できませんでした。')),'image/png'));
-  const file=new File([blob],'beniwakare-2027-'+shareRank+'.png',{type:'image/png'});
-  if(navigator.canShare&&navigator.canShare({files:[file]})){
-   await navigator.share({files:[file],text:shareText(),url:SHARE_URL,title:'2027年beniwakare占い'});
-   return
-  }
-  downloadBlob(blob,file.name);
-  window.open(intentUrl(),'_blank','noopener');
-  el('shareNote').hidden=false;
-  el('shareNote').textContent='画像を保存しました。開いたXの投稿画面に、保存した画像を添付してください。';
+  if(!navigator.clipboard||!window.ClipboardItem)throw Error('clipboard unavailable');
+  writePromise=navigator.clipboard.write([new ClipboardItem({'image/png':blobPromise})]);
  }catch(err){
-  if(err&&err.name==='AbortError')return;
-  el('shareNote').hidden=false;
-  el('shareNote').textContent=err.message||'シェアできませんでした。もう一度お試しください。';
- }finally{button.disabled=false}
+  writePromise=Promise.reject(err);
+ }
+ openShareIntent();
+ writePromise.then(()=>{
+  showShareNote('画像をコピーしました。Xの投稿欄を長押しして「ペースト」で画像を貼り付けてね');
+ }).catch(async()=>{
+  try{
+   const blob=await blobPromise;
+   downloadBlob(blob,'beniwakare-2027-'+shareRank+'.png');
+   showShareNote('画像を保存しました。Xの投稿欄を長押しして「ペースト」で画像を貼り付けてね');
+  }catch(err){
+   showShareNote(err.message||'シェアできませんでした。もう一度お試しください。');
+  }
+ }).finally(()=>{button.disabled=false});
 }
 el('shareX').onclick=()=>shareResult();
 const previewRequested=new URLSearchParams(location.search).get('preview')==='1';
