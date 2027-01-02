@@ -49,6 +49,11 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 #register small{display:block;margin:8px 0 0;color:#2f4654;font:14px/1.6 sans-serif}
 #save{display:flex;align-items:center;justify-content:center;width:100%;margin:12px 0 0;min-height:52px;border:0;border-radius:40px;background:linear-gradient(110deg,#153851,#155060);color:#fff7e3;font:700 17px sans-serif;letter-spacing:.12em;cursor:pointer}
 #save:disabled{opacity:.55;cursor:not-allowed}
+.viewSwitch{display:flex;justify-content:center;gap:8px;margin:0 0 14px}
+.viewSwitch a{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 14px;border:1px solid #e2c89199;border-radius:999px;color:#ffe4af;font:14px sans-serif;text-decoration:none;white-space:nowrap}
+.viewSwitch a[aria-current="page"]{background:#153851;border-color:#d7bb81;color:#fff7e3}
+.adminEntry{margin:14px 0 0;text-align:center}
+.adminEntry a{color:#2f4654;font:13px sans-serif;text-underline-offset:3px}
 .note{margin:18px 0 0;text-align:center;color:#2f4654;font:14px/1.7 sans-serif}
 #previewBadge{display:inline-block;margin:0 0 8px;padding:3px 8px;border:1px solid #d7bb81;border-radius:999px;color:#8a5418;font:12px sans-serif;letter-spacing:.08em}
 #toTop{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:8;width:52px;height:52px;border:1px solid #d7bb81;border-radius:50%;background:#153851;color:#fff7e3;font:22px/1 sans-serif;box-shadow:0 8px 20px #04162955;cursor:pointer}
@@ -78,6 +83,8 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
  header nav a{padding:8px 12px;min-height:40px;display:flex;align-items:center;white-space:nowrap}
  .orn,.lead{display:none}
  h1{font-size:20px;margin:2px 0 1.35em;letter-spacing:.04em;white-space:nowrap}
+ .viewSwitch{margin:0 0 10px}
+ .viewSwitch a{min-height:40px;padding:8px 12px;font-size:13px}
  main{width:100%;margin:0;padding:0 8px 8px;height:auto;display:block}
  section{margin:0;padding:18px 14px 18px;border-radius:20px;background:#fffdf8;color:#10283a;outline:1px solid #c9a45a;outline-offset:-7px;box-shadow:0 12px 36px #04162966;display:block}
  section:before{top:-14px}
@@ -112,14 +119,19 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 </header>
 <svg class="moon" viewBox="0 0 240 240" aria-hidden="true"><defs><radialGradient id="glow"><stop stop-color="#ffdb89" stop-opacity=".33"/><stop offset="1" stop-color="#ffdb89" stop-opacity="0"/></radialGradient><linearGradient id="gold" x2=".6" y2="1"><stop stop-color="#fffbea"/><stop offset="1" stop-color="#edbd6a"/></linearGradient></defs><circle cx="120" cy="120" r="120" fill="url(#glow)"/><path fill="url(#gold)" d="M122 48A72 72 0 1 0 192 139A64 64 0 0 1 122 48"/><path fill="#ffe1a2" d="M161 55Q162 83 182 84Q162 85 161 113Q160 85 140 84Q160 83 161 55M199 99l3 11 8 2-8 2-3 11-3-11-8-2 8-2Z"/></svg>
 <main>
-<div class="orn">全ランキング</div>
-<h1>みんなのランキング</h1>
+<nav class="viewSwitch" aria-label="ランキングの切り替え">
+<a id="allRankLink" href="./ranking.html">全ランキング</a>
+<a id="regRankLink" href="./ranking.html?view=registered">登録者ランキング</a>
+</nav>
+<div class="orn" id="rankOrn">全ランキング</div>
+<h1 id="rankTitle">みんなのランキング</h1>
 <p class="lead">2027年の運勢</p>
 <section>
 <p id="loading" class="note">読み込み中…</p>
 <div id="wait" class="wait" hidden>
 <p>いまはまだ非公開です。公開までお待ちください。</p>
 <a class="back" href="./">占いトップへ戻る</a>
+<p class="adminEntry"><a href="./?admin=1">管理者</a></p>
 </div>
 <div id="board" hidden>
 <small id="previewBadge" hidden>プレビュー</small>
@@ -144,6 +156,7 @@ input{display:block;width:100%;border:1px solid #b7b09e;border-radius:10px;font:
 </form>
 <div id="list" aria-live="polite"></div>
 <p class="note">行をタップすると運勢が見られます。</p>
+<p class="adminEntry"><a href="./?admin=1">管理者</a></p>
 </div>
 <div id="statusError" role="alert"></div>
 </section>
@@ -160,7 +173,26 @@ fill('eto',animals);
 fill('blood',['A型','B型','O型','AB型']);
 let rows=[],comboRows=[],publicNow=false,previewNow=false,acceptingNow=true,loadId=0,ranksLoaded=false;
 const PREVIEW_HASH='769177c97446dc13d011703f585d5092da17a9c566eb894b3e5735db28b8cbe1';
-const previewToken=new URLSearchParams(location.search).get('preview')||'';
+const pageParams=new URLSearchParams(location.search);
+const previewToken=pageParams.get('preview')||'';
+const registeredView=pageParams.get('view')==='registered';
+function rankingHref(view){
+ const q=new URLSearchParams();
+ if(view==='registered')q.set('view','registered');
+ if(previewToken)q.set('preview',previewToken);
+ const s=q.toString();
+ return './ranking.html'+(s?'?'+s:'')
+}
+function applyViewChrome(){
+ document.title=registeredView?'2027年beniwakare占い 登録者ランキング':'2027年beniwakare占い 全ランキング';
+ el('rankOrn').textContent=registeredView?'登録者ランキング':'全ランキング';
+ el('allRankLink').href=rankingHref('all');
+ el('regRankLink').href=rankingHref('registered');
+ el('allRankLink').removeAttribute('aria-current');
+ el('regRankLink').removeAttribute('aria-current');
+ (registeredView?el('regRankLink'):el('allRankLink')).setAttribute('aria-current','page');
+}
+applyViewChrome();
 function canView(){return publicNow||previewNow}
 async function sha256Hex(text){
  const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));
@@ -189,6 +221,7 @@ function fortuneHref(row){
  if(row.combo)q.set('combo',row.combo);
  q.set('rank',String(row.rank??''));
  if(row.name)q.set('name',row.name);
+ if(registeredView)q.set('from','registered');
  if(previewNow&&previewToken)q.set('preview',previewToken);
  return './?'+q.toString()
 }
@@ -207,10 +240,15 @@ function namesByCombo(){
  }
  return map
 }
+function listedCombos(){
+ if(!registeredView)return comboRows;
+ const registered=new Set(rows.filter(r=>r&&r.combo).map(r=>r.combo));
+ return comboRows.filter(r=>registered.has(r.combo))
+}
 function visibleRows(){
  const sign=el('sign').value,eto=el('eto').value,blood=el('blood').value,q=searchQuery();
  const names=namesByCombo();
- return comboRows.filter(r=>{
+ return listedCombos().filter(r=>{
   if(sign&&r.sign!==sign)return false;
   if(eto&&r.eto!==eto)return false;
   if(blood&&r.blood!==blood)return false;
@@ -228,13 +266,14 @@ function applyRegisterState(){
  el('regInfo').textContent=!acceptingNow?'現在、登録受付を停止しています。':'登録すると名前と順位がランキングに表示されます。';
 }
 function render(){
- const list=el('list'),shown=visibleRows(),q=searchQuery(),combo=selectedCombo();
- el('total').textContent='全'+comboRows.length+'通り ／ 登録 '+rows.length+'件';
- el('filterCount').textContent=shown.length+'件 / 全'+comboRows.length+'通り';
+ const list=el('list'),shown=visibleRows(),q=searchQuery(),combo=selectedCombo(),listed=listedCombos();
+ el('total').textContent=registeredView?'登録者 '+listed.length+'通り ／ 登録 '+rows.length+'件':'全'+comboRows.length+'通り ／ 登録 '+rows.length+'件';
+ el('filterCount').textContent=shown.length+'件 / 全'+listed.length+'通り';
  if(!q){el('searchCount').hidden=true;el('searchCount').textContent=''}
- else{el('searchCount').hidden=false;el('searchCount').textContent=shown.length+'件 / 全'+comboRows.length+'通り'}
+ else{el('searchCount').hidden=false;el('searchCount').textContent=shown.length+'件 / 全'+listed.length+'通り'}
  applyRegisterState();
  if(!comboRows.length){list.textContent='順位データを読み込めませんでした。';return}
+ if(registeredView&&!listed.length){list.textContent='まだ登録はありません。';return}
  if(!shown.length){list.textContent=q?'該当する組み合わせが見つかりません':'該当する組み合わせがありません';return}
  list.replaceChildren();
  for(const r of shown){
@@ -322,9 +361,10 @@ async function loadRanking(){
    const data=await api({action:'public'});
    if(version!==loadId)return;
    rows=Array.isArray(data)?data:[];
-  }catch{
+  }catch(err){
    if(version!==loadId)return;
    rows=[];
+   if(registeredView)el('statusError').textContent=err.message||'一覧を取得できませんでした。「更新」を押してください。';
   }
   render();
  }catch(err){
