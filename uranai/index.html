@@ -815,7 +815,10 @@ async function checkRankingPreview(){
  try{return (await sha256Hex(rankingPreviewToken))===RANKING_PREVIEW_HASH}catch{return false}
 }
 function rankingBackHref(){
- return rankingPreviewOk&&rankingPreviewToken?'./ranking.html?preview='+encodeURIComponent(rankingPreviewToken):'./ranking.html'
+ const registered=new URLSearchParams(location.search).get('from')==='registered';
+ const base=registered?'./ranking.html?view=registered':'./ranking.html';
+ if(rankingPreviewOk&&rankingPreviewToken)return base+(registered?'&':'?')+'preview='+encodeURIComponent(rankingPreviewToken);
+ return base
 }
 async function api(method='GET',body){
  const resp=await fetch('https://beniwakare-uranai-api.dradio.workers.dev',{method:'POST',cache:'no-store',headers:{'Content-Type':'application/json'},body:JSON.stringify(method==='DELETE'?{...body,action:'delete'}:body??{action:'public'})});
@@ -853,11 +856,8 @@ el('dayChoice').onclick=()=>changeSky(true);
 el('nightChoice').onclick=()=>changeSky(false);
 gate.querySelector('.closeGate').onclick=()=>changeSky(false,true);
 gate.oncancel=e=>{e.preventDefault();if(gate.inert)gate.close();else changeSky(false,true)};
-el('ranking').onclick=async()=>{
- el('ranking').disabled=true;
- try{await statusCheck()}catch(err){alert(err.message);return}finally{el('ranking').disabled=false}
- if(document.querySelector('dialog[open]'))return;
- openRanking()
+el('ranking').onclick=()=>{
+ location.href='./ranking.html?view=registered'
 };
 function openRanking(){
  rankingReturn=false;
@@ -1031,6 +1031,7 @@ function openSharedFortune(s){
  fromRankingPage=true;
  revealFortune(shared.combo,shared.rank,true);
  el('backRanking').href=rankingBackHref();
+ el('backRanking').textContent=new URLSearchParams(location.search).get('from')==='registered'?'登録者ランキングに戻る':'全ランキングに戻る';
  if(shared.name){
  el('who').hidden=false;
  el('who').textContent=shared.name+' さんの運勢';
@@ -1078,8 +1079,9 @@ el('adminAuth').onsubmit=async e=>{
  const key=el('adminKey').value.trim();
  try{
  const data=await api('POST',{action:'list',key});
- if(!manage.open||!board.open)return;
+ if(!manage.open)return;
  boardKey=key;revision++;el('adminKey').value='';adminData(data);adminPanel();
+ if(!board.open){board.classList.add('alreadyDay');board.showModal()}
  }catch(err){el('adminMsg').textContent=err.message}
 };
 el('settings').onsubmit=async e=>{
@@ -1156,5 +1158,6 @@ if(new URLSearchParams(location.search).get('preview')==='1'){
 }else{
  applyEntryMode();
  checkRankingPreview().then(ok=>{rankingPreviewOk=ok;return statusCheck()}).then(openSharedFortune).catch(err=>{el('entryNotice').textContent=err.message});
+ if(new URLSearchParams(location.search).get('admin')==='1'){adminPanel();manage.showModal()}
 }
 </script></html>
